@@ -13,6 +13,10 @@ jobs:
       - name: Unzip the project
         run: unzip -o UniverseBank-android.zip -d project
 
+      - name: Use latest app design
+        run: |
+          if [ -f index.html ]; then cp index.html project/app/src/main/assets/index.html; fi
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
