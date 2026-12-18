@@ -24,7 +24,13 @@
  --glass:rgba(255,248,242,.06);--glass2:rgba(255,248,242,.11);--stroke:rgba(255,255,255,.14);--line:rgba(255,255,255,.10);
  --bg2:rgba(255,248,242,.07);--card2:rgba(255,248,242,.11);
  --orange:#ff7a1a;--orange2:#ff9d4d;--orange3:#ffc078;--orange-deep:#e85d04;
- --violet:#ff8a3d;--pink:#ff5e55;--gold:#ffb14d;--mint:#5fe0a6;--btc:#ffb14d;--red:#ff8a7a}
+ --violet:#ff8a3d;--pink:#ff5e55;--gold:#ffb14d;--mint:#5fe0a6;--btc:#ffb14d;--red:#ff8a7a;--glow:rgba(255,122,26,.5)}
+/* colour themes — each user picks one; default is Sunset above */
+html[data-accent="amethyst"]{--bg:#0f0a1a;--orange:#a855f7;--orange2:#c084fc;--orange3:#e9d5ff;--orange-deep:#7c3aed;--violet:#8b5cf6;--pink:#d946ef;--gold:#c084fc;--btc:#c084fc;--glow:rgba(168,85,247,.5)}
+html[data-accent="emerald"]{--bg:#07140f;--orange:#10b981;--orange2:#34d399;--orange3:#a7f3d0;--orange-deep:#059669;--violet:#14b8a6;--pink:#2dd4bf;--gold:#6ee7b7;--btc:#34d399;--glow:rgba(16,185,129,.5)}
+html[data-accent="sapphire"]{--bg:#07111f;--orange:#3b82f6;--orange2:#60a5fa;--orange3:#bfdbfe;--orange-deep:#2563eb;--violet:#6366f1;--pink:#38bdf8;--gold:#7dd3fc;--btc:#60a5fa;--glow:rgba(59,130,246,.5)}
+html[data-accent="rose"]{--bg:#1a0a10;--orange:#f43f5e;--orange2:#fb7185;--orange3:#fecdd3;--orange-deep:#e11d48;--violet:#f472b6;--pink:#fb7185;--gold:#fda4af;--btc:#fb7185;--glow:rgba(244,63,94,.5)}
+html[data-accent="gold"]{--bg:#12100a;--orange:#e8b949;--orange2:#f0cf6e;--orange3:#f7e4a8;--orange-deep:#c79a28;--violet:#e8c15a;--pink:#d4a017;--gold:#f0cf6e;--btc:#f0cf6e;--glow:rgba(232,185,73,.5)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}html{scroll-padding-top:12px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip}
@@ -53,7 +59,7 @@ h1{font:600 24px/1.15 Unbounded,sans-serif;margin:0 0 4px;text-wrap:balance}
 .networth .nws .eyebtn{color:var(--mute);margin-left:8px;vertical-align:middle}
 /* card */
 .card{position:relative;border-radius:22px;padding:20px;aspect-ratio:1.62;overflow:hidden;color:#2a1403;
- background:linear-gradient(135deg,#ff8a3d 0%,#ff5e55 52%,#ffb14d 100%);box-shadow:0 26px 54px -18px rgba(255,94,85,.55),inset 0 1px 0 rgba(255,255,255,.5)}
+ background:linear-gradient(135deg,var(--violet) 0%,var(--pink) 52%,var(--gold) 100%);box-shadow:0 26px 54px -18px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.5)}
 .card::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0 60%,rgba(255,255,255,.55) 70%,transparent 80%);animation:spin 8s linear infinite;mix-blend-mode:soft-light}
 .card::after{content:"";position:absolute;right:-60px;top:-60px;width:210px;height:210px;border-radius:50%;border:2px solid rgba(42,20,3,.16);box-shadow:0 0 0 24px rgba(42,20,3,.05),0 0 0 50px rgba(42,20,3,.04)}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -156,14 +162,14 @@ h1{font:600 24px/1.15 Unbounded,sans-serif;margin:0 0 4px;text-wrap:balance}
 .cta.btc{background:linear-gradient(135deg,#ffb14d,#e8841a);color:#2a1604}
 .row2{display:flex;gap:10px}.row2 .cta{margin:0}
 .success{text-align:center;padding:24px 10px}
-.success .mark{width:88px;height:88px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#ffd79a,#ff7a1a 55%,#e85d04);box-shadow:0 0 50px rgba(255,122,26,.55);animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
+.success .mark{width:88px;height:88px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,var(--orange3),var(--orange) 55%,var(--orange-deep));box-shadow:0 0 50px var(--glow);animation:pop .5s cubic-bezier(.2,1.4,.4,1)}
 @keyframes pop{from{transform:scale(0)}}
 .success .mark svg{width:44px;height:44px;color:#2a1403}
 .success h2{font:700 20px Unbounded,system-ui,sans-serif;margin:0 0 6px}.success p{color:var(--mute);margin:0 0 20px}
 .success .big{font:800 30px Unbounded,system-ui,sans-serif;margin:4px 0;letter-spacing:-.02em}
 /* invest/crypto headers */
-.pfhead{border-radius:20px;padding:18px;margin-bottom:14px;color:#2a1403;position:relative;overflow:hidden;background:linear-gradient(135deg,#ff9d4d,#e85d04);box-shadow:0 18px 40px -22px rgba(232,93,4,.7),inset 0 1px 0 rgba(255,255,255,.4)}
-.pfhead.btc{background:linear-gradient(135deg,#ffc078,#f7a53b)}
+.pfhead{border-radius:20px;padding:18px;margin-bottom:14px;color:#2a1403;position:relative;overflow:hidden;background:linear-gradient(135deg,var(--orange2),var(--orange-deep));box-shadow:0 18px 40px -22px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.4)}
+.pfhead.btc{background:linear-gradient(135deg,var(--orange3),var(--gold))}
 .pfhead .pl{font-size:13px;font-weight:700;opacity:.8}
 .pfhead .pv{font:800 32px Unbounded,system-ui,sans-serif;letter-spacing:-.02em;margin:4px 0 2px}
 .pfhead .ps{font-size:13px;font-weight:600}
@@ -178,7 +184,7 @@ form.inl{display:flex;gap:8px;margin-top:4px}
 form.inl input{flex:1;height:48px;border-radius:14px;border:1px solid var(--stroke);background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink);padding:0 14px;font:16px Manrope}
 .add{height:48px;padding:0 18px;border-radius:14px;background:linear-gradient(135deg,var(--orange),var(--orange-deep));font-weight:700;white-space:nowrap;color:#fff}
 /* visualize */
-.orb{width:min(62vw,240px);aspect-ratio:1;margin:14px auto;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 35% 30%,#ffe0a3,#ff7a1a 48%,#e85d04 78%,#5a2403);box-shadow:0 0 70px rgba(255,122,26,.5);transform:scale(.72);transition:transform 4s ease-in-out}
+.orb{width:min(62vw,240px);aspect-ratio:1;margin:14px auto;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 35% 30%,var(--orange3),var(--orange) 48%,var(--orange-deep) 82%);box-shadow:0 0 70px var(--glow);transform:scale(.72);transition:transform 4s ease-in-out}
 .orb.in{transform:scale(1)}.orb b{font:800 19px Unbounded,system-ui,sans-serif;color:#2a1403;display:block}.orb small{color:#2a1403;font-weight:700;font-size:13px}
 .cue{text-align:center;font:600 17px Unbounded,system-ui,sans-serif;margin:6px 0 2px}.cue+p{text-align:center;color:var(--mute);margin:0 0 12px}
 .center{display:flex;justify-content:center}
@@ -206,6 +212,48 @@ form.inl input{flex:1;height:48px;border-radius:14px;border:1px solid var(--stro
 .sheet h3{font:700 18px Unbounded,system-ui,sans-serif;margin:0 0 4px}
 .sheet .sub{color:var(--mute);font-size:13px;margin:0 0 16px}
 .sheet .amtbox{margin:6px 0 18px}
+/* header group + bell */
+.hgroup{display:flex;align-items:center;gap:10px}
+.bell{position:relative;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--glass2);border:1px solid var(--stroke);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:var(--ink)}
+.bell svg{width:20px;height:20px}
+.badge{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:linear-gradient(135deg,var(--orange),var(--orange-deep));color:#fff;font:700 11px Manrope;display:grid;place-items:center;border:2px solid var(--bg)}
+.badge[hidden]{display:none}
+.abcard[hidden]{display:none}
+.avatar{border:0;cursor:pointer}
+/* abundance claim card */
+.abcard{display:block;width:100%;text-align:left;position:relative;overflow:hidden;border-radius:20px;padding:16px;margin:14px 0 4px;border:1px solid var(--stroke);
+ background:var(--glass2);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 16px 40px -22px var(--glow)}
+.abcard.ready{animation:abpulse 2.2s ease-in-out infinite}
+@keyframes abpulse{0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 16px 40px -24px var(--glow)}50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 20px 52px -14px var(--glow)}}
+.abcard .abglow{position:absolute;right:-30px;top:-50px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 70%);pointer-events:none}
+.abrow{position:relative;display:flex;align-items:center;gap:12px}
+.abico{width:44px;height:44px;border-radius:14px;flex:none;display:grid;place-items:center;font-size:22px;background:radial-gradient(circle at 40% 35%,var(--orange3),var(--orange) 60%,var(--orange-deep));color:#2a1403;box-shadow:0 0 24px var(--glow)}
+.abtxt{flex:1;min-width:0}.abtxt b{display:block;font:700 15px Unbounded,system-ui,sans-serif}.abtxt small{color:var(--mute);font-size:12.5px}
+.abcta{flex:none;padding:11px 16px;border-radius:12px;font:700 14px Manrope;color:#fff;background:linear-gradient(135deg,var(--orange),var(--orange-deep));white-space:nowrap;box-shadow:0 8px 20px -8px rgba(255,122,26,.8)}
+/* phone alerts */
+.topic{display:flex;align-items:center;justify-content:space-between;gap:8px;font:700 15px Manrope;background:var(--glass2);border:1px solid var(--stroke);border-radius:12px;padding:10px 8px 10px 14px;margin:4px 0 2px;word-break:break-all}
+.topic #topicName{color:var(--orange2)}
+.minibtn{flex:none;color:var(--orange2);font-weight:700;font-size:13px;padding:8px 10px;border-radius:9px}
+.minibtn:active{background:var(--glass)}
+.steps{margin:14px 0 4px;padding-left:20px;color:var(--mute);font-size:14px;line-height:1.7}
+.steps b{color:var(--ink)}
+#alertOn[hidden]{display:none}
+/* onboarding overlay */
+#onboard{position:fixed;inset:0;z-index:25;display:grid;place-items:center;padding:24px;background:radial-gradient(130% 100% at 80% 0,rgba(255,122,26,.25),#160d08 60%)}
+#onboard[hidden]{display:none}
+.obcard{width:100%;max-width:360px;text-align:center;border-radius:24px;padding:26px 22px calc(env(safe-area-inset-bottom) + 24px);
+ background:rgba(36,20,12,.75);backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5);border:1px solid var(--stroke);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 30px 60px -20px rgba(0,0,0,.7)}
+.obcard svg{width:76px;height:76px}
+.obcard h2{font:800 22px Unbounded,system-ui,sans-serif;margin:12px 0 6px}
+.obcard p{color:var(--mute);font-size:14px;margin:0 0 18px}
+.obcard input{width:100%;height:52px;border-radius:14px;border:1px solid var(--stroke);background:var(--glass);color:var(--ink);padding:0 16px;font:16px Manrope;margin-bottom:12px;text-align:center}
+.obcard .cta{margin-top:6px}
+/* theme swatches */
+.themes{display:flex;gap:12px;flex-wrap:wrap;margin:8px 2px 2px}
+.sw{width:42px;height:42px;border-radius:50%;border:2px solid transparent;padding:0;position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 12px -4px rgba(0,0,0,.6);transition:transform .15s}
+.sw:active{transform:scale(.9)}
+.sw.on{border-color:var(--ink)}
+.sw.on::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-weight:800;font-size:17px;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -213,8 +261,8 @@ form.inl input{flex:1;height:48px;border-radius:14px;border:1px solid var(--stro
 <canvas id="sky"></canvas>
 
 <svg width="0" height="0" style="position:absolute"><defs>
-<symbol id="logo" viewBox="0 0 100 100"><defs><linearGradient id="lg" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#ffc078"/><stop offset=".5" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ffe0a3"/></linearGradient></defs>
-<circle cx="50" cy="50" r="46" fill="#2a1409"/><ellipse cx="50" cy="50" rx="38" ry="15" fill="none" stroke="url(#lg)" stroke-width="4" transform="rotate(-20 50 50)"/><circle cx="50" cy="50" r="15" fill="#f6f1e7"/><path d="M50 35a15 15 0 0 1 0 30" fill="#ffb14d" opacity=".5"/><ellipse cx="50" cy="50" rx="38" ry="15" fill="none" stroke="url(#lg)" stroke-width="4" transform="rotate(-20 50 50)" stroke-dasharray="60 200" stroke-dashoffset="-10"/><path d="M80 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffb14d"/></symbol>
+<symbol id="logo" viewBox="0 0 100 100"><defs><linearGradient id="lg" x1="0" x2="1" y1="0" y2="1"><stop id="lg0" offset="0" stop-color="#ffc078"/><stop id="lg1" offset=".5" stop-color="#ff7a1a"/><stop id="lg2" offset="1" stop-color="#ffe0a3"/></linearGradient></defs>
+<circle cx="50" cy="50" r="46" fill="#1b1207"/><ellipse cx="50" cy="50" rx="38" ry="15" fill="none" stroke="url(#lg)" stroke-width="4" transform="rotate(-20 50 50)"/><circle cx="50" cy="50" r="15" fill="#f6f1e7"/><path class="logoAccent" d="M50 35a15 15 0 0 1 0 30" fill="#ffb14d" opacity=".5"/><ellipse cx="50" cy="50" rx="38" ry="15" fill="none" stroke="url(#lg)" stroke-width="4" transform="rotate(-20 50 50)" stroke-dasharray="60 200" stroke-dashoffset="-10"/><path class="logoAccent" d="M80 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#ffb14d"/></symbol>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
 <symbol id="i-pay" viewBox="0 0 24 24"><path d="M7 17L17 7M17 7H9M17 7v8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-invest" viewBox="0 0 24 24"><path d="M4 18L10 11l4 4 6-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 7h4v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -227,6 +275,7 @@ form.inl input{flex:1;height:48px;border-radius:14px;border:1px solid var(--stro
 <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-chev" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.7 21a2 2 0 0 1-3.4 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
 </defs></svg>
 
 <div id="splash"><div><svg><use href="#logo"/></svg><h3>Universe Bank</h3><p>Opening your abundance vault…</p></div></div>
@@ -234,7 +283,10 @@ form.inl input{flex:1;height:48px;border-radius:14px;border:1px solid var(--stro
 <main class="app">
   <header class="top">
     <div class="brand"><svg><use href="#logo"/></svg><div><b>Universe Bank</b><small>Private Abundance</small></div></div>
-    <div class="avatar" aria-label="Somendra Adithya M">SA</div>
+    <div class="hgroup">
+      <button class="bell" id="bell" aria-label="Abundance notifications"><svg><use href="#i-bell"/></svg><span class="badge" id="bellBadge" hidden>0</span></button>
+      <button class="avatar" id="avatar" aria-label="Your profile">UB</button>
+    </div>
   </header>
 
   <!-- HOME -->
@@ -253,6 +305,15 @@ form.inl input{flex:1;height:48px;border-radius:14px;border:1px solid var(--stro
       <div class="bal" id="mainBal">$0.00</div>
       <div class="cfoot"><div><div class="num">∞∞∞∞ 1111 ∞∞∞∞ 7777</div><div class="holder">SOMENDRA ADITHYA M</div></div><div class="chip"></div></div>
     </div>
+
+    <button class="abcard" id="abcard" hidden>
+      <div class="abglow"></div>
+      <div class="abrow">
+        <div class="abico">✦</div>
+        <div class="abtxt"><b id="abTitle">Abundance is flowing to you</b><small id="abSub">Tap to receive</small></div>
+        <div class="abcta" id="abCta">Receive</div>
+      </div>
+    </button>
 
     <div class="sh"><h2>Accounts</h2><button data-pay="credit">+ Add money</button></div>
     <div class="rail" id="rail"></div>
@@ -348,11 +409,20 @@ form.inl input{flex:1;height:48px;border-radius:14px;border:1px solid var(--stro
     <div class="panel"><div id="txns"></div></div>
   </section>
 
+  <!-- NOTIFICATIONS -->
+  <section class="view" id="notifs">
+    <button class="back" data-go="home"><svg><use href="#i-chev"/></svg>Home</button>
+    <h1>Abundance inbox</h1>
+    <p style="color:var(--mute);margin:0 0 16px;font-size:14px">Money, stocks, gold and gifts flowing to you around the clock.</p>
+    <div class="panel"><div id="notifList"></div></div>
+    <button class="cta" data-go="vault" style="background:var(--bg2);color:var(--ink);border:1px solid var(--line);box-shadow:none;margin-top:12px">🔔 Get these on your phone</button>
+  </section>
+
   <!-- WALLET DETAIL -->
   <section class="view" id="walletView">
     <button class="back" data-go="home"><svg><use href="#i-chev"/></svg>Accounts</button>
     <h1 id="wvName">Account</h1>
-    <div class="pfhead" id="wvHead" style="background:linear-gradient(135deg,#ff9d4d,#e85d04)">
+    <div class="pfhead" id="wvHead">
       <div class="pl" id="wvLbl">Balance</div>
       <div class="pv" id="wvBal">$0</div>
       <div class="ps">Held with Universe Bank</div>
@@ -368,6 +438,29 @@ form.inl input{flex:1;height:48px;border-radius:14px;border:1px solid var(--stro
   <section class="view" id="vault">
     <h1>Your vault</h1>
     <p style="color:var(--mute);margin:0 0 16px;font-size:14px">Affirm, give thanks, breathe, and call in what's next.</p>
+    <div class="panel">
+      <div class="ph"><h2>Theme</h2><span style="color:var(--mute);font-size:12px">your colour</span></div>
+      <p style="color:var(--mute);font-size:14px;margin:0 0 6px">Pick the colour your vault glows in.</p>
+      <div class="themes"></div>
+    </div>
+    <div class="panel" id="alertPanel">
+      <div class="ph"><h2>Phone alerts</h2><span style="color:var(--mute);font-size:12px">free · no account</span></div>
+      <p style="color:var(--mute);font-size:14px;margin:0 0 14px">Get your hourly abundance as real notifications on your phone — even when Universe Bank is closed. Powered by the free ntfy app.</p>
+      <button class="cta rcv" id="alertEnable">Turn on phone alerts</button>
+      <div id="alertOn" hidden>
+        <p style="font-size:14px;margin:0 0 6px">Your private channel:</p>
+        <div class="topic"><span id="topicName">—</span><button class="minibtn" id="copyTopic">Copy</button></div>
+        <ol class="steps">
+          <li>Install the free <b>ntfy</b> app (Android or iPhone), or open <b>ntfy.sh</b> in a browser.</li>
+          <li>Tap <b>＋ Subscribe to topic</b> and enter your channel name above — exactly.</li>
+          <li>Done. Your abundance lands on your phone every hour, even with this app closed.</li>
+        </ol>
+        <div class="row2" style="margin-top:12px">
+          <button class="cta" id="testAlert">Send test alert</button>
+          <button class="cta" id="openNtfy" style="background:var(--bg2);color:var(--ink);border:1px solid var(--line);box-shadow:none">Open ntfy</button>
+        </div>
+      </div>
+    </div>
     <div class="panel">
       <div class="ph"><h2>Gratitude ledger</h2><span style="color:var(--mute);font-size:12px">deposits of the heart</span></div>
       <form class="inl" id="gform"><input type="text" id="gin" placeholder="Today I'm grateful for…" maxlength="140" aria-label="Gratitude entry"><button class="add">Add</button></form>
@@ -404,6 +497,19 @@ form.inl input{flex:1;height:48px;border-radius:14px;border:1px solid var(--stro
     <p class="sub" id="sheetSub"></p>
     <div class="amtbox"><span class="cur" id="sheetCur">$</span><input class="amtInput" id="sheetAmt" type="number" inputmode="decimal" min="0" step="any" placeholder="0" aria-label="Amount"></div>
     <button class="cta" id="sheetGo">Confirm</button>
+  </div>
+</div>
+
+<div id="onboard" hidden>
+  <div class="obcard">
+    <svg><use href="#logo"/></svg>
+    <h2 id="obTitle">Welcome to Universe Bank</h2>
+    <p>Enter your name to open your abundance vault.</p>
+    <input id="obFirst" type="text" maxlength="24" placeholder="First name" autocomplete="given-name">
+    <input id="obLast" type="text" maxlength="24" placeholder="Last name" autocomplete="family-name">
+    <p style="color:var(--mute);font-size:13px;margin:8px 0 4px">Pick your colour</p>
+    <div class="themes" style="justify-content:center;margin-bottom:6px"></div>
+    <button class="cta" id="obGo">Open my vault ✦</button>
   </div>
 </div>
 
@@ -468,26 +574,38 @@ let hidden=store.get('ub-hide',false);
 const applyHide=()=>{$('#nw').classList.toggle('hide',hidden)};
 $('#eye').onclick=()=>{hidden=!hidden;store.set('ub-hide',hidden);applyHide();buzz()};
 
-/* ---------- warm glass background (orange aurora blobs + embers) ---------- */
+/* ---------- glass background (aurora blobs + embers), colour follows the chosen theme ---------- */
+const THEMES={
+ sunset:{blobs:[[255,122,26],[255,158,60],[232,60,24],[255,94,120]],ground:'#160d08',ember:'#ffd9a8'},
+ amethyst:{blobs:[[168,85,247],[139,92,246],[217,70,239],[124,58,237]],ground:'#0f0a1a',ember:'#e9d5ff'},
+ emerald:{blobs:[[16,185,129],[52,211,153],[5,150,105],[20,184,166]],ground:'#07140f',ember:'#c7f9e5'},
+ sapphire:{blobs:[[59,130,246],[56,189,248],[37,99,235],[99,102,241]],ground:'#07111f',ember:'#cfe6ff'},
+ rose:{blobs:[[244,63,94],[251,113,133],[225,29,72],[244,114,182]],ground:'#1a0a10',ember:'#ffd4de'},
+ gold:{blobs:[[232,185,73],[212,160,23],[199,154,40],[247,228,168]],ground:'#12100a',ember:'#ffe9b0'},
+};
+let accent=store.get('ub-accent','sunset');if(!THEMES[accent])accent='sunset';
+let BLOB=THEMES[accent].blobs,GROUND=THEMES[accent].ground,EMBER=THEMES[accent].ember;
+document.documentElement.setAttribute('data-accent',accent);
+{const m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',GROUND);}
 const cv=$('#sky'),cx=cv.getContext('2d');let blobs=[],embers=[];
-const BLOB=[[255,122,26],[255,158,60],[232,60,24],[255,94,120]];
 const size=()=>{cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;
  blobs=Array.from({length:5},(_,i)=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:(180+Math.random()*180)*devicePixelRatio,c:BLOB[i%BLOB.length],a:Math.random()*6.28,s:.0015+Math.random()*.0025,rad:(60+Math.random()*120)*devicePixelRatio}));
  embers=Array.from({length:34},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.5*devicePixelRatio+.4,v:(.2+Math.random()*.5)*devicePixelRatio,p:Math.random()*6.28}))};
 size();addEventListener('resize',size);
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const sky=()=>{cx.fillStyle='#160d08';cx.fillRect(0,0,cv.width,cv.height);
+const sky=()=>{cx.fillStyle=GROUND;cx.fillRect(0,0,cv.width,cv.height);
  cx.globalCompositeOperation='lighter';
  for(const b of blobs){b.a+=b.s;const bx=b.x+Math.cos(b.a)*b.rad,by=b.y+Math.sin(b.a*1.3)*b.rad;
   const g=cx.createRadialGradient(bx,by,0,bx,by,b.r);g.addColorStop(0,`rgba(${b.c[0]},${b.c[1]},${b.c[2]},.42)`);g.addColorStop(1,`rgba(${b.c[0]},${b.c[1]},${b.c[2]},0)`);
   cx.fillStyle=g;cx.beginPath();cx.arc(bx,by,b.r,0,6.28);cx.fill();}
- for(const e of embers){e.y-=e.v;e.p+=.03;if(e.y<-5)e.y=cv.height+5;cx.globalAlpha=.3+.4*Math.abs(Math.sin(e.p));cx.fillStyle='#ffd9a8';cx.beginPath();cx.arc(e.x,e.y,e.r,0,6.28);cx.fill();}
+ for(const e of embers){e.y-=e.v;e.p+=.03;if(e.y<-5)e.y=cv.height+5;cx.globalAlpha=.3+.4*Math.abs(Math.sin(e.p));cx.fillStyle=EMBER;cx.beginPath();cx.arc(e.x,e.y,e.r,0,6.28);cx.fill();}
  cx.globalAlpha=1;cx.globalCompositeOperation='source-over';if(!still)requestAnimationFrame(sky);};
 sky();
 
 /* ---------- greeting ---------- */
 const h=new Date().getHours();
-$('#greet').textContent=(h<12?'Good morning':h<17?'Good afternoon':'Good evening')+', Somendra';
+const greetWord=h<12?'Good morning':h<17?'Good afternoon':'Good evening';
+$('#greet').textContent=greetWord;
 $('#date').textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})+' · Your vault is full';
 
 /* ---------- renderers ---------- */
@@ -506,7 +624,7 @@ function renderHome(animate){
   renderRecent();
   applyHide();
 }
-function txIcon(t){const credit=t.amt>=0;const col=credit?'linear-gradient(135deg,#7ff0bd,#2fae7e)':'linear-gradient(135deg,#ffb070,#ff7a1a)';
+function txIcon(t){const credit=t.amt>=0;const col=credit?'linear-gradient(135deg,#7ff0bd,#2fae7e)':'linear-gradient(135deg,var(--orange3),var(--orange))';
   return `<span class="ic" style="background:${col}"><svg width="19" height="19" style="color:#2a1403"><use href="${credit?'#i-down':'#i-up'}"/></svg></span>`;}
 function txRow(t,withDel){const w=W(t.code)||W('USD');const credit=t.amt>=0;
   const when=new Date(t.ts).toLocaleDateString('en-IN',{day:'numeric',month:'short'})+' · '+new Date(t.ts).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
@@ -522,10 +640,10 @@ $('#txns').addEventListener('click',e=>{const d=e.target.closest('[data-del]');i
   txns.splice(i,1);saveAll();renderActivity();renderHome(false);buzz();toast('Reversed '+money(Math.abs(t.amt),w||W('USD')));});
 
 function renderInvest(){$('#invTotal').textContent=usd(investTotal());
-  $('#holdings').innerHTML=invest.map((hd,i)=>`<button class="row" data-hold="${i}"><span class="ic" style="background:linear-gradient(135deg,#ffc078,#ff7a1a);color:#2a1403">${esc(hd.tk.slice(0,2))}</span>
+  $('#holdings').innerHTML=invest.map((hd,i)=>`<button class="row" data-hold="${i}"><span class="ic" style="background:linear-gradient(135deg,var(--orange3),var(--orange));color:#2a1403">${esc(hd.tk.slice(0,2))}</span>
     <div class="mid"><b>${esc(hd.name)}</b><small>${esc(hd.tk)}</small></div><span class="amt">${usd(hd.val)}<small class="up">▲</small></span></button>`).join('');}
 function renderCrypto(){$('#cryTotal').textContent=usd(cryptoTotal());
-  $('#coins').innerHTML=crypto.map((c,i)=>`<button class="row" data-coin="${i}"><span class="ic" style="background:linear-gradient(135deg,#ffe0a3,#ffb14d);color:#2a1604">${esc(c.sym.slice(0,3))}</span>
+  $('#coins').innerHTML=crypto.map((c,i)=>`<button class="row" data-coin="${i}"><span class="ic" style="background:linear-gradient(135deg,var(--orange3),var(--btc));color:#2a1604">${esc(c.sym.slice(0,3))}</span>
     <div class="mid"><b>${esc(c.name)}</b><small>${nf(c.qty)} ${esc(c.sym)} · $${nf(c.price)}</small></div><span class="amt">${usd(cryptoVal(c))}<small class="up">▲</small></span></button>`).join('');}
 
 /* ---------- wallet detail ---------- */
@@ -629,7 +747,8 @@ function go(id){const t=document.getElementById(id);if(!t)return;
  const navId=['pay','invest','crypto','vault','home'].includes(id)?id:'home';
  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.go===navId));
  scrollTo(0,0);buzz();
- if(id==='home')renderHome(true);if(id==='invest')renderInvest();if(id==='crypto')renderCrypto();if(id==='activity')renderActivity();
+ if(id==='home'){renderHome(true);renderAbundance();}if(id==='invest')renderInvest();if(id==='crypto')renderCrypto();if(id==='activity')renderActivity();
+ if(id==='notifs'){notifs.forEach(x=>x.read=true);saveAb();renderNotifs();updateBell();}
  if(id==='pay'){$('#payForm').style.display='block';$('#paySuccess').style.display='none';}}
 document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
 
@@ -640,9 +759,116 @@ $('#people').addEventListener('click',e=>{const b=e.target.closest('[data-person
   setMode('debit');go('pay');$('#expName').value='Sent to '+b.dataset.person;validate();setTimeout(()=>$('#amt').focus(),120);});
 $('#people').querySelector('.more').addEventListener('click',()=>{setMode('debit');go('pay');setTimeout(()=>$('#amt').focus(),120);});
 
+/* ---------- user name / onboarding ---------- */
+let user=store.get('ub-user',null);
+const initials=u=>((((u.first||'')[0]||'')+((u.last||'')[0]||'')).toUpperCase())||'UB';
+const fullName=u=>((u.first||'')+' '+(u.last||'')).trim();
+function applyName(){if(!user)return;
+  $('#greet').textContent=greetWord+', '+user.first;
+  const hld=document.querySelector('.holder');if(hld)hld.textContent=fullName(user).toUpperCase();
+  const av=$('#avatar');if(av){av.textContent=initials(user);av.setAttribute('aria-label',fullName(user));}
+  const on=document.querySelector('#orb small');if(on)on.textContent=fullName(user);}
+function showOnboard(edit){const o=$('#onboard');o.hidden=false;const f=$('#obFirst'),l=$('#obLast');
+  if(edit&&user){f.value=user.first;l.value=user.last;$('#obGo').textContent='Save name';$('#obTitle').textContent='Edit your name';}
+  else{f.value='';l.value='';$('#obGo').textContent='Open my vault ✦';$('#obTitle').textContent='Welcome to Universe Bank';}
+  setTimeout(()=>f.focus(),200);}
+$('#obGo').onclick=()=>{const f=$('#obFirst').value.trim(),l=$('#obLast').value.trim();
+  if(!f){$('#obFirst').focus();return;}
+  user={first:f,last:l};store.set('ub-user',user);applyName();$('#onboard').hidden=true;buzz();renderHome(false);};
+$('#avatar').onclick=()=>showOnboard(true);
+
+/* ---------- abundance engine + notifications ---------- */
+const FORMS=[{k:'cash',label:'Cash deposit'},{k:'stocks',label:'Stock dividend',holding:'Stocks'},{k:'shares',label:'Share grant',holding:'Shares'},{k:'equity',label:'Equity payout',holding:'Equity'},{k:'bonds',label:'Bond yield',holding:'Bonds'},{k:'gold',label:'Gold allocation',holding:'Gold'},{k:'silver',label:'Silver allocation',holding:'Silver'}];
+let notifs=store.get('ub-notifs',[]);
+let pending=store.get('ub-pending',[]);
+let lastAb=store.get('ub-lastAb',Date.now());
+const saveAb=()=>{store.set('ub-notifs',notifs);store.set('ub-pending',pending);store.set('ub-lastAb',lastAb);};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a));
+function genEvent(){const f=FORMS[rnd(0,FORMS.length)];const amt=rnd(100000,5000000); /* 6–7 figures */
+  if(f.k==='cash'){const w=wallets[rnd(0,wallets.length)];return{id:'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),form:'cash',title:'Cash into your '+w.code+' account',sub:w.name,amt,code:w.code,ts:Date.now(),read:false};}
+  return{id:'n'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),form:f.k,title:f.label,sub:f.holding,amt,code:'USD',ts:Date.now(),read:false};}
+const evUsd=ev=>ev.form==='cash'?ev.amt*((W(ev.code)||{rate:1}).rate):ev.amt;
+const evAmtStr=ev=>ev.form==='cash'?money(ev.amt,W(ev.code)||W('USD')):usd(ev.amt);
+function addPending(ev){pending.push(ev);notifs.unshift(ev);if(notifs.length>60)notifs.length=60;}
+function applyEvent(ev){if(ev.form==='cash'){const w=W(ev.code);if(w)w.bal+=ev.amt;}
+  else{let hd=invest.find(x=>x.name===ev.sub);if(!hd){hd={name:ev.sub,tk:ev.sub.slice(0,4).toUpperCase(),val:0};invest.push(hd);}hd.val+=ev.amt;}}
+function accrue(){const now=Date.now();let hrs=Math.floor((now-lastAb)/3600000);
+  if(hrs>0){for(let i=0;i<Math.min(hrs,12);i++)addPending(genEvent());lastAb=now;}
+  if(pending.length===0)addPending(genEvent());
+  saveAb();}
+const pendingUsd=()=>pending.reduce((s,ev)=>s+evUsd(ev),0);
+function renderAbundance(){const c=$('#abcard');if(!c)return;c.hidden=false;
+  if(pending.length){$('#abTitle').textContent='Abundance is flowing to you';$('#abSub').textContent=pending.length+' source'+(pending.length>1?'s':'')+' waiting';$('#abCta').textContent='Receive '+compactUsd(pendingUsd());c.classList.add('ready');}
+  else{$('#abTitle').textContent='More abundance is on its way';$('#abSub').textContent='Pull it in whenever you like';$('#abCta').textContent='Manifest ✦';c.classList.remove('ready');}}
+function claimAbundance(){askNotif();
+  if(!pending.length)addPending(genEvent());
+  const evs=pending.slice();pending=[];evs.forEach(applyEvent);lastAb=Date.now();
+  saveAll();saveAb();renderHome(false);if($('#notifs').classList.contains('on'))renderNotifs();updateBell();renderAbundance();
+  const t=evs.reduce((s,ev)=>s+evUsd(ev),0);buzz();
+  toast('✦ Received '+usd(t)+' in abundance');
+  notifyOS('You received '+usd(t)+' in abundance ✦');}
+$('#abcard').onclick=claimAbundance;
+function updateBell(){const n=notifs.filter(x=>!x.read).length;const b=$('#bellBadge');if(!b)return;if(n>0){b.hidden=false;b.textContent=n>9?'9+':String(n);}else b.hidden=true;}
+function renderNotifs(){const el=$('#notifList');if(!el)return;
+  el.innerHTML=notifs.length?notifs.map(ev=>{const when=new Date(ev.ts).toLocaleDateString('en-IN',{day:'numeric',month:'short'})+' · '+new Date(ev.ts).toLocaleTimeString('en-IN',{hour:'numeric',minute:'2-digit'});
+    return `<div class="row"><span class="ic" style="background:radial-gradient(circle at 40% 35%,var(--orange3),var(--orange) 60%,var(--orange-deep))">✦</span><div class="mid"><b>${esc(ev.title)}</b><small>${esc(ev.sub||'')} · ${when}</small></div><span class="amt cr">+${evAmtStr(ev)}</span></div>`;}).join(''):'<p class="empty">Your abundance notifications will appear here.</p>';}
+$('#bell').onclick=()=>go('notifs');
+/* OS notifications (fire in the installed app while it is open; the preview sandbox may block them) */
+let notifAsked=false;
+function askNotif(){if(notifAsked)return;notifAsked=true;try{if(window.Notification&&Notification.permission==='default')Notification.requestPermission().catch(()=>{});}catch(e){}}
+function notifyOS(body){try{if(window.Notification&&Notification.permission==='granted')new Notification('Universe Bank ✦',{body,icon:'icon-192.png'});}catch(e){}}
+/* ongoing flow while the app is open — keeps luring you back to receive */
+setInterval(()=>{if(document.hidden)return;
+  if(pending.length===0){addPending(genEvent());saveAb();}
+  updateBell();if($('#home').classList.contains('on'))renderAbundance();
+  const ev=pending[pending.length-1];if(ev){toast('✨ New '+(ev.form==='cash'?'deposit':ev.form)+' flowing to you — tap Receive');notifyOS((ev.form==='cash'?'A deposit':'A '+ev.form+' payout')+' of '+evAmtStr(ev)+' is flowing to you ✦');}
+},150000);
+
+/* ---------- phone alerts via ntfy (free, no account, works even when the app is closed) ---------- */
+const NTFY='https://ntfy.sh/';
+let ntfyTopic=store.get('ub-ntfy-topic',null);
+let alertsOn=store.get('ub-alerts-on',false);
+let schedUntil=store.get('ub-sched-until',0);
+function ensureTopic(){if(!ntfyTopic){ntfyTopic='ub-'+Math.random().toString(36).slice(2,10)+Math.random().toString(36).slice(2,6);store.set('ub-ntfy-topic',ntfyTopic);}return ntfyTopic;}
+function postNtfy(msg,title,delayStr,tags){if(!ntfyTopic)return;try{const hdr={'Title':title||'Universe Bank','Tags':tags||'moneybag'};if(delayStr)hdr['Delay']=delayStr;
+  fetch(NTFY+encodeURIComponent(ntfyTopic),{method:'POST',body:msg,headers:hdr}).catch(()=>{});}catch(e){}}
+/* each open, pre-schedule the next 12 hours of abundance so they arrive on the phone even after closing */
+function scheduleAhead(){if(!alertsOn||!ntfyTopic)return;const now=Date.now();let nu=schedUntil;
+  for(let hh=1;hh<=12;hh++){const t=now+hh*3600000;if(t<=schedUntil)continue;
+    const ev=genEvent(),label=ev.form==='cash'?'cash deposit':ev.form;
+    postNtfy('✦ '+evAmtStr(ev)+' just flowed into your vault ('+label+'). Open Universe Bank to receive it.','Universe Bank ✦',hh+'h','moneybag');nu=t;}
+  schedUntil=nu;store.set('ub-sched-until',schedUntil);}
+function showAlertState(){const on=!!(alertsOn&&ntfyTopic);$('#alertOn').hidden=!on;$('#alertEnable').style.display=on?'none':'';if(on)$('#topicName').textContent=ntfyTopic;}
+$('#alertEnable').onclick=()=>{ensureTopic();alertsOn=true;store.set('ub-alerts-on',true);askNotif();showAlertState();scheduleAhead();
+  postNtfy('🔔 Phone alerts are on — your abundance will arrive here every hour.','Universe Bank ✦',null,'tada');
+  toast('Alerts on — subscribe to '+ntfyTopic+' in ntfy');buzz();};
+$('#testAlert').onclick=()=>{postNtfy('✦ Test: '+evAmtStr(genEvent())+' is flowing to you.','Universe Bank ✦',null,'moneybag');toast('Test alert sent — check the ntfy app');buzz();};
+$('#openNtfy').onclick=()=>{try{window.open('https://ntfy.sh/'+encodeURIComponent(ntfyTopic||''),'_blank');}catch(e){}};
+$('#copyTopic').onclick=()=>{try{navigator.clipboard.writeText(ntfyTopic);toast('Channel name copied');}catch(e){toast(ntfyTopic);}buzz();};
+
+/* ---------- colour themes (each user picks one) ---------- */
+const THEME_LIST=[['sunset','Sunset'],['amethyst','Amethyst'],['emerald','Emerald'],['sapphire','Sapphire'],['rose','Rose'],['gold','Gold']];
+const SWGRAD={sunset:'linear-gradient(135deg,#ff9d4d,#e85d04)',amethyst:'linear-gradient(135deg,#c084fc,#7c3aed)',emerald:'linear-gradient(135deg,#34d399,#059669)',sapphire:'linear-gradient(135deg,#60a5fa,#2563eb)',rose:'linear-gradient(135deg,#fb7185,#e11d48)',gold:'linear-gradient(135deg,#f0cf6e,#c79a28)'};
+function renderSwatches(){document.querySelectorAll('.themes').forEach(box=>{
+  box.innerHTML=THEME_LIST.map(([id,name])=>`<button class="sw${id===accent?' on':''}" data-theme-id="${id}" title="${name}" aria-label="${name} theme" style="background:${SWGRAD[id]}"></button>`).join('');});}
+function tintLogo(){const cs=getComputedStyle(document.documentElement);
+  const o1=cs.getPropertyValue('--orange3').trim(),o2=cs.getPropertyValue('--orange').trim(),o3=cs.getPropertyValue('--orange2').trim();
+  const s0=document.getElementById('lg0'),s1=document.getElementById('lg1'),s2=document.getElementById('lg2');
+  if(s0)s0.setAttribute('stop-color',o1);if(s1)s1.setAttribute('stop-color',o2);if(s2)s2.setAttribute('stop-color',o1);
+  document.querySelectorAll('.logoAccent').forEach(el=>el.setAttribute('fill',o3));}
+function applyTheme(id){if(!THEMES[id])id='sunset';accent=id;store.set('ub-accent',id);
+  document.documentElement.setAttribute('data-accent',id);
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',THEMES[id].ground);
+  BLOB=THEMES[id].blobs;GROUND=THEMES[id].ground;EMBER=THEMES[id].ember;size();tintLogo();renderSwatches();}
+document.addEventListener('click',e=>{const s=e.target.closest('[data-theme-id]');if(!s)return;applyTheme(s.dataset.themeId);buzz();});
+
 /* ---------- init ---------- */
-fillWalletSel();onWalletChange();setMode('debit');renderHome(false);
-setTimeout(()=>{$('#splash').classList.add('gone');renderHome(true);},1300);
+fillWalletSel();onWalletChange();setMode('debit');
+if(user)applyName();else showOnboard(false);
+accrue();updateBell();renderSwatches();tintLogo();
+if(alertsOn){ensureTopic();scheduleAhead();}showAlertState();
+renderHome(false);renderAbundance();
+setTimeout(()=>{$('#splash').classList.add('gone');renderHome(true);renderAbundance();},1300);
 }
 </script>
 </body>
