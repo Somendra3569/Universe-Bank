@@ -1,0 +1,48 @@
+plugins {
+    id 'com.android.application'
+}
+
+// CI passes its run number, so every build counts as an update of the last one.
+def build = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+
+android {
+    namespace 'com.universe.bank'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId "com.universe.bank"
+        minSdk 24
+        targetSdk 34
+        versionCode build
+        versionName "1.${build}"
+    }
+
+    // One fixed key, so a new APK installs over the old one and keeps its data.
+    // It is public (like any debug key): use a private key for a store release.
+    signingConfigs {
+        debug {
+            storeFile file('sideload.keystore')
+            storePassword 'android'
+            keyAlias 'universebank'
+            keyPassword 'android'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+// The app itself is the index.html in the root of the repository.
+tasks.register('copyApp', Copy) {
+    from "$rootDir/../index.html"
+    into 'src/main/assets'
+}
+preBuild.dependsOn copyApp

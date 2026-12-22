@@ -2,6 +2,7 @@ name: Build Universe Bank APK
 
 on:
   push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -13,13 +14,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Unzip the project
-        run: unzip -o UniverseBank-android.zip -d project
-
-      - name: Use latest app design
-        run: |
-          if [ -f index.html ]; then cp index.html project/app/src/main/assets/index.html; fi
-
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -30,17 +24,10 @@ jobs:
           packages: 'platform-tools platforms;android-34 build-tools;34.0.0'
 
       - name: Build debug APK
-        working-directory: project
+        working-directory: android
         run: |
           chmod +x ./gradlew
           ./gradlew assembleDebug --no-daemon
-
-      - name: Upload APK (Actions artifact)
-        uses: actions/upload-artifact@v4
-        with:
-          name: UniverseBank-apk
-          path: project/app/build/outputs/apk/debug/app-debug.apk
-          if-no-files-found: error
 
       - name: Publish APK as a Release (one-tap download)
         uses: softprops/action-gh-release@v2
@@ -48,4 +35,4 @@ jobs:
           tag_name: build-${{ github.run_number }}
           name: Universe Bank v${{ github.run_number }}
           body: Latest Universe Bank build. Tap app-debug.apk below to install.
-          files: project/app/build/outputs/apk/debug/app-debug.apk
+          files: android/app/build/outputs/apk/debug/app-debug.apk
