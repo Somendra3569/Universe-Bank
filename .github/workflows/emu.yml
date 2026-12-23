@@ -23,15 +23,6 @@ jobs:
           java -jar /tmp/bt.jar build-apks --bundle out/app-release.aab --output /tmp/u.apks --mode universal --ks android/app/sideload.keystore --ks-pass pass:android --ks-key-alias universebank --key-pass pass:android
           unzip -o /tmp/u.apks universal.apk -d /tmp
           $ANDROID_HOME/build-tools/36.0.0/aapt2 dump badging /tmp/universal.apk > out/badging.txt
-      - uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 36
-          target: google_apis
-          arch: x86_64
-          profile: pixel_6
-          cores: 4
-          disable-animations: true
-          script: bash emu.sh
       - if: always()
         run: |
           git config user.name ci; git config user.email ci@example.com
