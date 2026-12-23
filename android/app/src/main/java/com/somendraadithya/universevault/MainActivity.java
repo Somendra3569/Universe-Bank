@@ -27,12 +27,14 @@ public class MainActivity extends Activity {
     private WebView web;
     private FrameLayout root;
     private Pro pro;
+    private volatile String opening = "";     // the place a notification leads to
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        if (savedInstanceState == null) lead(getIntent());
         web = new WebView(this);
         root = new FrameLayout(this);
         root.setBackgroundColor(GROUND);
@@ -75,6 +77,17 @@ public class MainActivity extends Activity {
         });
     }
 
+    private void lead(Intent i) {
+        String place = i.getStringExtra("open");
+        if (place != null) opening = place;
+    }
+
+    @Override
+    protected void onNewIntent(Intent i) {
+        super.onNewIntent(i);
+        lead(i);
+    }
+
     /** Back closes a sheet or returns Home inside the page, and otherwise leaves the app. */
     private void back() {
         web.evaluateJavascript("!!(window.ubBack&&ubBack())", handled -> {
@@ -94,6 +107,7 @@ public class MainActivity extends Activity {
         open = new WeakReference<>(this);
         refresh();
         pro.check();
+        Journal.schedule(this);
     }
 
     @Override
@@ -179,6 +193,35 @@ public class MainActivity extends Activity {
                 Abundance.arrive(MainActivity.this);
                 refresh();
             });
+        }
+
+        /** Where a tapped notification leads, once. */
+        @JavascriptInterface
+        public String opening() {
+            String place = opening;
+            opening = "";
+            return place;
+        }
+
+        @JavascriptInterface
+        public boolean journal() {
+            return Journal.isOn(MainActivity.this);
+        }
+
+        @JavascriptInterface
+        public void setJournal(boolean on) {
+            Journal.setOn(MainActivity.this, on);
+        }
+
+        @JavascriptInterface
+        public void wroteToday() {
+            Journal.written(MainActivity.this);
+        }
+
+        /** Keeps the screen on during a meditation. */
+        @JavascriptInterface
+        public void keepAwake(boolean on) {
+            runOnUiThread(() -> web.setKeepScreenOn(on));
         }
 
         @JavascriptInterface

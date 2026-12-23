@@ -8,6 +8,8 @@ import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.media.AudioAttributes;
+import android.net.Uri;
 import android.os.Build;
 
 import org.json.JSONArray;
@@ -26,7 +28,7 @@ import java.util.Random;
 final class Abundance {
     private static final long HOUR = 60 * 60 * 1000L;
     private static final int MAX_WAITING = 12;
-    private static final String DAY = "abundance";
+    private static final String DAY = "abundance_coins";   // a channel keeps its first sound for good
     private static final String NIGHT = "abundance_night";
 
     // code, name, symbol: the same wallets as in index.html
@@ -174,21 +176,32 @@ final class Abundance {
         notifier(c).cancelAll();
     }
 
+    private static Uri coins(Context c) {
+        return Uri.parse("android.resource://" + c.getPackageName() + "/raw/coins");
+    }
+
     private static void show(Context c, String title, int id) {
         NotificationManager nm = notifier(c);
         int hour = Calendar.getInstance().get(Calendar.HOUR_OF_DAY);
         boolean night = hour >= 22 || hour < 7;
         Notification.Builder b;
         if (Build.VERSION.SDK_INT >= 26) {
-            nm.createNotificationChannel(new NotificationChannel(DAY, "Hourly abundance",
-                    NotificationManager.IMPORTANCE_HIGH));
+            NotificationChannel day = new NotificationChannel(DAY, "Hourly abundance",
+                    NotificationManager.IMPORTANCE_HIGH);
+            day.setSound(coins(c), new AudioAttributes.Builder()
+                    .setUsage(AudioAttributes.USAGE_NOTIFICATION)
+                    .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build());
+            nm.deleteNotificationChannel("abundance");      // up to 1.3
+            nm.createNotificationChannel(day);
             nm.createNotificationChannel(new NotificationChannel(NIGHT, "Night abundance (silent)",
                     NotificationManager.IMPORTANCE_LOW));
             b = new Notification.Builder(c, night ? NIGHT : DAY);
         } else {
             b = new Notification.Builder(c)
                     .setPriority(night ? Notification.PRIORITY_LOW : Notification.PRIORITY_HIGH)
-                    .setDefaults(night ? 0 : Notification.DEFAULT_ALL);
+                    .setDefaults(night ? 0
+                            : Notification.DEFAULT_VIBRATE | Notification.DEFAULT_LIGHTS)
+                    .setSound(night ? null : coins(c));
         }
         PendingIntent open = PendingIntent.getActivity(c, 1, new Intent(c, MainActivity.class),
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
