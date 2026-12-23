@@ -1,43 +1,50 @@
-adb: unable to connect for root: closed
 Performing Streamed Install
 Success
-release start: 
-/sdcard/u.xml: 1 file pulled, 0 skipped. 4.0 MB/s (4223 bytes in 0.001s)
-tap BuyIt True
-release after buy (must stay locked): STATE {
-Performing Streamed Install
-Success
-debug start: 
-/sdcard/u.xml: 1 file pulled, 0 skipped. 4.9 MB/s (4223 bytes in 0.001s)
-tap BuyIt True
-debug after buy: STATE {
-debug after restart: 
-/sdcard/u.xml: 1 file pulled, 0 skipped. 3.3 MB/s (4222 bytes in 0.001s)
-tap SetWords True
-/sdcard/u.xml: 1 file pulled, 0 skipped. 4.9 MB/s (4222 bytes in 0.001s)
+start: 
+/sdcard/u.xml: 1 file pulled, 0 skipped. 4.4 MB/s (4986 bytes in 0.001s)
+tap LoadMusic True
+music: STATE {|OPENED nothing|MUSIC 1.70 running true|
+/sdcard/u.xml: 1 file pulled, 0 skipped. 4.7 MB/s (4999 bytes in 0.001s)
+tap Awake True
+screen kept on: 2
+/sdcard/u.xml: 1 file pulled, 0 skipped. 6.0 MB/s (4999 bytes in 0.001s)
 tap AlertsOn True
-/sdcard/u.xml: 1 file pulled, 0 skipped. 5.7 MB/s (5442 bytes in 0.001s)
+/sdcard/u.xml: 1 file pulled, 0 skipped. 5.6 MB/s (5442 bytes in 0.001s)
 tap Allow True
-/sdcard/u.xml: 1 file pulled, 0 skipped. 3.8 MB/s (4222 bytes in 0.001s)
-tap ShareIt True
-12-23 08:17:36.880  5386  5398 E AndroidRuntime: FATAL EXCEPTION: UiAutomation
-12-23 08:17:36.880  5386  5398 E AndroidRuntime: PID: 5386
-12-23 08:17:36.880  5386  5398 E AndroidRuntime: java.lang.RuntimeException: Bad file descriptor
-12-23 08:17:36.880  5386  5398 E AndroidRuntime: 	at android.os.BinderProxy.transactNative(Native Method)
-12-23 08:17:36.880  5386  5398 E AndroidRuntime: 	at android.os.BinderProxy.transact(BinderProxy.java:592)
-12-23 08:17:36.880  5386  5398 E AndroidRuntime: 	at android.accessibilityservice.IAccessibilityServiceConnection$Stub$Proxy.findAccessibilityNodeInfoByAccessibilityId(IAccessibilityServiceConnection.java:1233)
-12-23 08:17:36.880  5386  5398 E AndroidRuntime: 	at android.view.accessibility.AccessibilityInteractionClient.findAccessibilityNodeInfoByAccessibilityId(AccessibilityInteractionClient.java:671)
-12-23 08:17:36.880  5386  5398 E AndroidRuntime: 	at android.view.accessibility.AccessibilityNodeInfo.refresh(AccessibilityNodeInfo.java:1345)
-12-23 08:17:36.880  5386  5398 E AndroidRuntime: 	at android.view.accessibility.AccessibilityCache$AccessibilityNodeRefresher.refreshNode(AccessibilityCache.java:933)
-12-23 08:17:36.880  5386  5398 E AndroidRuntime: 	at android.view.accessibility.AccessibilityCache.onAccessibilityEvent(AccessibilityCache.java:309)
-12-23 08:17:36.880  5386  5398 E AndroidRuntime: 	at android.view.accessibility.AccessibilityInteractionClient.onAccessibilityEvent(AccessibilityInteractionClient.java:1173)
-12-23 08:17:36.880  5386  5398 E AndroidRuntime: 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper.lambda$onAccessibilityEvent$2(AccessibilityService.java:2993)
-12-23 08:17:36.880  5386  5398 E AndroidRuntime: 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper.$r8$lambda$BK9U4O9uTvtOrxe1k6nU74w4nWg(Unknown Source:0)
-12-23 08:17:36.880  5386  5398 E AndroidRuntime: 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper$$ExternalSyntheticLambda8.run(D8$$SyntheticClass:0)
-12-23 08:17:36.880  5386  5398 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:995)
-12-23 08:17:36.880  5386  5398 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:103)
-12-23 08:17:36.880  5386  5398 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:248)
-12-23 08:17:36.880  5386  5398 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:338)
-12-23 08:17:36.880  5386  5398 E AndroidRuntime: 	at android.os.HandlerThread.run(HandlerThread.java:85)
-12-23 08:17:36.881  5386  5398 E AndroidRuntime: Couldn't report crash. Here's the crash:
+after alerts on:       1 android.title=String (+$2,797,660 · Equity payout)|      1 android.title=String (AT Translated Set 2 keyboard configured)|      1 android.title=String (Notification cooldown is now on)|      1 android.title=String (Serial console enabled)|      1 channel=abundance_coins|
+mSound= android.resource://com.somendraadithya.universevault/raw/coins
+Thu Dec 24 09:59:30 UTC 2026
+alarms before ten:
+tag=*walarm*:com.somendraadithya.universevault/.JournalReceiver
+origWhen=2026-12-24 10:00:00.329 
+window=+10m0s0ms
+tag=*walarm*:com.somendraadithya.universevault/.JournalReceiver
+origWhen=2026-12-24 10:00:00.329 
+window=+21s741ms
+tag=*walarm*:com.somendraadithya.universevault/.AbundanceReceiver
+origWhen=2026-12-24 10:59:30.039 
+window=+10m0s0ms
+tag=*walarm*:com.somendraadithya.universevault/.AbundanceReceiver
+origWhen=2026-12-24 10:59:30.039 
+window=+44m59s856ms
+Thu Dec 24 10:01:15 UTC 2026
+after ten:       1 android.title=String (AT Translated Set 2 keyboard configured)|      1 android.title=String (Notification cooldown is now on)|      1 android.title=String (Serial console enabled)|      1 android.title=String (Time for your gratitude journal)|      1 channel=journal|
+Thu Dec 24 10:01:15 UTC 2026
+reminder:       1 android.title=String (AT Translated Set 2 keyboard configured)|      1 android.title=String (Notification cooldown is now on)|      1 android.title=String (Serial console enabled)|      1 android.title=String (Time for your gratitude journal)|      1 channel=journal|
+/sdcard/u.xml: 1 file pulled, 0 skipped. 40.8 MB/s (55255 bytes in 0.001s)
+tap Time for your gratitude journal True
+after tapping reminder: STATE {|OPENED gratitude|MUSIC 1.70 running true|
+alarms after:
+tag=*walarm*:com.somendraadithya.universevault/.AbundanceReceiver
+origWhen=2026-12-24 10:59:30.039 
+window=+10m0s0ms
+tag=*walarm*:com.somendraadithya.universevault/.AbundanceReceiver
+origWhen=2026-12-24 10:59:30.039 
+window=+44m59s856ms
+tag=*walarm*:com.somendraadithya.universevault/.JournalReceiver
+origWhen=2026-12-25 10:00:00.153 
+window=+1h0m0s0ms
+tag=*walarm*:com.somendraadithya.universevault/.JournalReceiver
+origWhen=2026-12-25 10:00:00.153 
+window=+10m0s0ms
 done

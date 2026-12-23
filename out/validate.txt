@@ -6,6 +6,7 @@ Feature modules:
 		File: assets/icon-512.png
 		File: assets/index.html
 		File: assets/manifest.json
+		File: assets/music-test.js
 		File: dex/classes.dex
 		File: root/DebugProbesKt.bin
 		File: root/META-INF/androidx.activity_activity.version
@@ -153,6 +154,7 @@ Feature modules:
 		File: res/layout-v21/notification_template_icon_group.xml
 		File: res/layout/notification_template_part_chronometer.xml
 		File: res/layout/notification_template_part_time.xml
+		File: res/raw/coins.ogg
 		File: res/raw/com_android_billingclient_heterodyne_info
 		File: res/raw/com_android_billingclient_registration_info.binarypb
 		File: res/xml/com_android_billingclient_phenotype.xml
