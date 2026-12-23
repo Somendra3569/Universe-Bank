@@ -39,6 +39,8 @@ android {
 
 dependencies {
     implementation "com.android.billingclient:billing:9.1.0"
+    // keeps the Kotlin libraries that billing brings in on one version
+    implementation platform("org.jetbrains.kotlin:kotlin-bom:1.8.22")
 }
 
 // The app itself is the index.html in the root of the repository.
