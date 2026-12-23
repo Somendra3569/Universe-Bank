@@ -1,4 +1,4 @@
-package com.universe.bank;
+package com.somendraadithya.universevault;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;
@@ -8,7 +8,7 @@ import android.content.Intent;
 public class AbundanceReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context context, Intent intent) {
-        if (!Abundance.isOn(context)) return;
+        if (!Abundance.isOn(context) || !Abundance.isDue(context)) return;
         Abundance.scheduleNext(context);
         Abundance.arrive(context);
         MainActivity.refreshIfOpen();

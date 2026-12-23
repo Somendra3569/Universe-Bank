@@ -1,4 +1,4 @@
-package com.universe.bank;
+package com.somendraadithya.universevault;
 
 import android.app.AlarmManager;
 import android.app.Notification;
@@ -65,27 +65,41 @@ final class Abundance {
 
     static void setOn(Context c, boolean on) {
         prefs(c).edit().putBoolean("on", on).apply();
-        if (on) scheduleNext(c);
-        else alarms(c).cancel(alarm(c));
+        if (on) {
+            scheduleNext(c);
+        } else {
+            alarms(c).cancel(alarm(c, 0));
+            alarms(c).cancel(alarm(c, 1));
+        }
     }
 
     private static AlarmManager alarms(Context c) {
         return (AlarmManager) c.getSystemService(Context.ALARM_SERVICE);
     }
 
-    private static PendingIntent alarm(Context c) {
-        return PendingIntent.getBroadcast(c, 0, new Intent(c, AbundanceReceiver.class),
+    private static PendingIntent alarm(Context c, int request) {
+        return PendingIntent.getBroadcast(c, request, new Intent(c, AbundanceReceiver.class),
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
+    /**
+     * Sets two normal alarms for the same hour; the first to fire replaces both.
+     * One comes within ten minutes while the phone is in use. The other may be
+     * later, but also comes while the phone is in deep sleep.
+     */
     static void scheduleNext(Context c) {
-        AlarmManager am = alarms(c);
-        long at = System.currentTimeMillis() + HOUR;
-        if (Build.VERSION.SDK_INT < 31 || am.canScheduleExactAlarms()) {
-            am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, alarm(c));
-        } else {
-            am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, alarm(c));
-        }
+        long now = System.currentTimeMillis();
+        long at = prefs(c).getLong("nextAt", 0) + HOUR;     // keep to the same minute
+        if (at < now + HOUR / 2 || at > now + HOUR) at = now + HOUR;
+        prefs(c).edit().putLong("nextAt", at).commit();
+        alarms(c).setWindow(AlarmManager.RTC_WAKEUP, at, 10 * 60 * 1000L, alarm(c, 0));
+        alarms(c).setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, alarm(c, 1));
+    }
+
+    /** False for the second alarm of an hour that was already handled. */
+    static boolean isDue(Context c) {
+        long wait = prefs(c).getLong("nextAt", 0) - System.currentTimeMillis();
+        return wait <= 0 || wait > HOUR;
     }
 
     /** Makes one arrival of six figures or more, queues it and notifies. */

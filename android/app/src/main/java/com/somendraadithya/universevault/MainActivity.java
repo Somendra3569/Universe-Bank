@@ -1,25 +1,31 @@
-package com.universe.bank;
+package com.somendraadithya.universevault;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
 import android.app.Activity;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.graphics.Color;
+import android.graphics.Insets;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
-import android.view.View;
+import android.view.WindowInsets;
 import android.webkit.JavascriptInterface;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
+import android.window.OnBackInvokedDispatcher;
 
 import java.lang.ref.WeakReference;
 
 public class MainActivity extends Activity {
     private static final int ASK_ALERTS = 1;
     private static WeakReference<MainActivity> open = new WeakReference<>(null);
+    private static final int GROUND = 0xFF160D08;
     private WebView web;
+    private FrameLayout root;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -27,7 +33,11 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
 
         web = new WebView(this);
-        setContentView(web);
+        root = new FrameLayout(this);
+        root.setBackgroundColor(GROUND);
+        root.addView(web);
+        setContentView(root);
+        fitBetweenBars();
 
         WebSettings s = web.getSettings();
         s.setJavaScriptEnabled(true);
@@ -37,12 +47,36 @@ public class MainActivity extends Activity {
         s.setMediaPlaybackRequiresUserGesture(false);
 
         web.setWebViewClient(new WebViewClient());   // keep navigation inside the app
-        web.setBackgroundColor(0xFF120A24);
+        web.setBackgroundColor(Color.TRANSPARENT);
         web.addJavascriptInterface(new Bridge(), "UBNative");
 
-        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE);
-
         web.loadUrl("file:///android_asset/index.html");
+
+        if (Build.VERSION.SDK_INT >= 33) {
+            getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
+                    OnBackInvokedDispatcher.PRIORITY_DEFAULT, this::back);
+        }
+    }
+
+    /** Android draws apps behind the system bars: keep the page clear of them and the keyboard. */
+    private void fitBetweenBars() {
+        if (Build.VERSION.SDK_INT < 30) return;     // older versions do this themselves
+        getWindow().setDecorFitsSystemWindows(false);
+        getWindow().setStatusBarColor(Color.TRANSPARENT);
+        getWindow().setNavigationBarColor(Color.TRANSPARENT);
+        root.setOnApplyWindowInsetsListener((v, insets) -> {
+            Insets i = insets.getInsets(WindowInsets.Type.systemBars()
+                    | WindowInsets.Type.displayCutout() | WindowInsets.Type.ime());
+            v.setPadding(i.left, i.top, i.right, i.bottom);
+            return WindowInsets.CONSUMED;
+        });
+    }
+
+    /** Back closes a sheet or returns Home inside the page, and otherwise leaves the app. */
+    private void back() {
+        web.evaluateJavascript("!!(window.ubBack&&ubBack())", handled -> {
+            if (!"true".equals(handled)) finish();
+        });
     }
 
     @Override
@@ -131,6 +165,12 @@ public class MainActivity extends Activity {
             });
         }
 
+        /** The page's theme colour, shown behind the system bars. */
+        @JavascriptInterface
+        public void setGround(String hex) {
+            runOnUiThread(() -> root.setBackgroundColor(Color.parseColor(hex)));
+        }
+
         @JavascriptInterface
         public void openSettings() {
             runOnUiThread(() -> {
@@ -146,12 +186,9 @@ public class MainActivity extends Activity {
         }
     }
 
+    @SuppressWarnings("deprecation")
     @Override
-    public void onBackPressed() {
-        if (web != null && web.canGoBack()) {
-            web.goBack();
-        } else {
-            super.onBackPressed();
-        }
+    public void onBackPressed() {      // Android 12 and older
+        back();
     }
 }

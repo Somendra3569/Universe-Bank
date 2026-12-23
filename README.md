@@ -1,9 +1,9 @@
-# Universe Bank
+# Universe Vault
 
 A manifestation app for Android. Enter your name, pick a colour, and receive a
 make-believe six-figure arrival every hour: cash, stocks, bonds, gold and more.
 
-**This is not a real bank.** All balances are make-believe, and the app has no
+**This is not a bank or financial service.** All balances are make-believe, and the app has no
 internet access.
 
 ## Install

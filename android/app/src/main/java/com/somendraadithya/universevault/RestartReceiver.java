@@ -1,4 +1,4 @@
-package com.universe.bank;
+package com.somendraadithya.universevault;
 
 import android.content.BroadcastReceiver;
 import android.content.Context;

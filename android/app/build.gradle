@@ -2,23 +2,20 @@ plugins {
     id 'com.android.application'
 }
 
-// CI passes its run number, so every build counts as an update of the last one.
-def build = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
-
 android {
-    namespace 'com.universe.bank'
-    compileSdk 34
+    namespace 'com.somendraadithya.universevault'
+    compileSdk 36
 
     defaultConfig {
-        applicationId "com.universe.bank"
+        applicationId "com.somendraadithya.universevault"
         minSdk 24
-        targetSdk 34
-        versionCode build
-        versionName "1.${build}"
+        targetSdk 36
+        versionCode 1      // raise by one for every upload to Google Play
+        versionName "1.0"
     }
 
-    // One fixed key, so a new APK installs over the old one and keeps its data.
-    // It is public (like any debug key): use a private key for a store release.
+    // Test builds only. This key is public. The Play release bundle is built
+    // unsigned and signed with the private upload key, which is not in this repo.
     signingConfigs {
         debug {
             storeFile file('sideload.keystore')
