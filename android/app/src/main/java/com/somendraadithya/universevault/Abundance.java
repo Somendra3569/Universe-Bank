@@ -111,7 +111,7 @@ final class Abundance {
         if (pick == ASSETS.length) {
             String[] w = CASH[r.nextInt(CASH.length)];
             form = "cash";
-            title = "Cash into your " + w[0] + " account";
+            title = "Cash into your " + w[0] + " wallet";
             sub = w[1];
             code = w[0];
             symbol = w[2];
