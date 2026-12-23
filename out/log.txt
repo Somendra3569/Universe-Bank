@@ -1,29 +1,43 @@
-restarting adbd as root
+adb: unable to connect for root: closed
 Performing Streamed Install
 Success
-installed launcher entry: com.somendraadithya.universevault/.IconSunset
-/sdcard/u.xml: 1 file pulled, 0 skipped. 0.3 MB/s (1962 bytes in 0.007s)
-tap Aqua False
-/sdcard/u.xml: 1 file pulled, 0 skipped. 5.9 MB/s (39359 bytes in 0.006s)
-tap Aqua True
-/sdcard/u.xml: 1 file pulled, 0 skipped. 4.1 MB/s (39359 bytes in 0.009s)
-tap Open my vault ✦ True
-/sdcard/u.xml: 1 file pulled, 0 skipped. 0.3 MB/s (5442 bytes in 0.019s)
+release start: 
+/sdcard/u.xml: 1 file pulled, 0 skipped. 4.0 MB/s (4223 bytes in 0.001s)
+tap BuyIt True
+release after buy (must stay locked): STATE {
+Performing Streamed Install
+Success
+debug start: 
+/sdcard/u.xml: 1 file pulled, 0 skipped. 4.9 MB/s (4223 bytes in 0.001s)
+tap BuyIt True
+debug after buy: STATE {
+debug after restart: 
+/sdcard/u.xml: 1 file pulled, 0 skipped. 3.3 MB/s (4222 bytes in 0.001s)
+tap SetWords True
+/sdcard/u.xml: 1 file pulled, 0 skipped. 4.9 MB/s (4222 bytes in 0.001s)
+tap AlertsOn True
+/sdcard/u.xml: 1 file pulled, 0 skipped. 5.7 MB/s (5442 bytes in 0.001s)
 tap Allow True
-still open launcher entry: com.somendraadithya.universevault/.IconSunset
-aqua launcher entry: com.somendraadithya.universevault/.IconAqua
-    com.somendraadithya.universevault/.IconAqua
-/sdcard/u.xml: 1 file pulled, 0 skipped. 0.6 MB/s (28858 bytes in 0.048s)
-tap Vault True
-/sdcard/u.xml: 1 file pulled, 0 skipped. 32.6 MB/s (29635 bytes in 0.001s)
-tap Rose True
-rose launcher entry: com.somendraadithya.universevault/.IconRose
-    com.somendraadithya.universevault/.IconRose
-Starting: Intent { cmp=com.somendraadithya.universevault/.MainActivity }
-/sdcard/u.xml: 1 file pulled, 0 skipped. 30.1 MB/s (28858 bytes in 0.001s)
-tap Home True
-Performing Streamed Install
-Success
-after update launcher entry: com.somendraadithya.universevault/.IconRose
-    com.somendraadithya.universevault/.IconRose
-2
+/sdcard/u.xml: 1 file pulled, 0 skipped. 3.8 MB/s (4222 bytes in 0.001s)
+tap ShareIt True
+12-23 08:17:36.880  5386  5398 E AndroidRuntime: FATAL EXCEPTION: UiAutomation
+12-23 08:17:36.880  5386  5398 E AndroidRuntime: PID: 5386
+12-23 08:17:36.880  5386  5398 E AndroidRuntime: java.lang.RuntimeException: Bad file descriptor
+12-23 08:17:36.880  5386  5398 E AndroidRuntime: 	at android.os.BinderProxy.transactNative(Native Method)
+12-23 08:17:36.880  5386  5398 E AndroidRuntime: 	at android.os.BinderProxy.transact(BinderProxy.java:592)
+12-23 08:17:36.880  5386  5398 E AndroidRuntime: 	at android.accessibilityservice.IAccessibilityServiceConnection$Stub$Proxy.findAccessibilityNodeInfoByAccessibilityId(IAccessibilityServiceConnection.java:1233)
+12-23 08:17:36.880  5386  5398 E AndroidRuntime: 	at android.view.accessibility.AccessibilityInteractionClient.findAccessibilityNodeInfoByAccessibilityId(AccessibilityInteractionClient.java:671)
+12-23 08:17:36.880  5386  5398 E AndroidRuntime: 	at android.view.accessibility.AccessibilityNodeInfo.refresh(AccessibilityNodeInfo.java:1345)
+12-23 08:17:36.880  5386  5398 E AndroidRuntime: 	at android.view.accessibility.AccessibilityCache$AccessibilityNodeRefresher.refreshNode(AccessibilityCache.java:933)
+12-23 08:17:36.880  5386  5398 E AndroidRuntime: 	at android.view.accessibility.AccessibilityCache.onAccessibilityEvent(AccessibilityCache.java:309)
+12-23 08:17:36.880  5386  5398 E AndroidRuntime: 	at android.view.accessibility.AccessibilityInteractionClient.onAccessibilityEvent(AccessibilityInteractionClient.java:1173)
+12-23 08:17:36.880  5386  5398 E AndroidRuntime: 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper.lambda$onAccessibilityEvent$2(AccessibilityService.java:2993)
+12-23 08:17:36.880  5386  5398 E AndroidRuntime: 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper.$r8$lambda$BK9U4O9uTvtOrxe1k6nU74w4nWg(Unknown Source:0)
+12-23 08:17:36.880  5386  5398 E AndroidRuntime: 	at android.accessibilityservice.AccessibilityService$IAccessibilityServiceClientWrapper$$ExternalSyntheticLambda8.run(D8$$SyntheticClass:0)
+12-23 08:17:36.880  5386  5398 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:995)
+12-23 08:17:36.880  5386  5398 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:103)
+12-23 08:17:36.880  5386  5398 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:248)
+12-23 08:17:36.880  5386  5398 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:338)
+12-23 08:17:36.880  5386  5398 E AndroidRuntime: 	at android.os.HandlerThread.run(HandlerThread.java:85)
+12-23 08:17:36.881  5386  5398 E AndroidRuntime: Couldn't report crash. Here's the crash:
+done
