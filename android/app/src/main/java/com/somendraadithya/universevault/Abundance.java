@@ -178,7 +178,7 @@ final class Abundance {
         }
         PendingIntent open = PendingIntent.getActivity(c, 1, new Intent(c, MainActivity.class),
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-        nm.notify(id, b.setSmallIcon(R.drawable.ic_stat_planet)
+        nm.notify(id, b.setSmallIcon(R.drawable.ic_stat_key)
                 .setColor(0xFFFF7A1A)
                 .setContentTitle(title)
                 .setContentText("Your abundance is waiting. Tap to receive it.")

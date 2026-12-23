@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/icon_aqua" />
+    <foreground android:drawable="@drawable/key_foreground" />
+    <monochrome android:drawable="@drawable/key_foreground" />
+</adaptive-icon>

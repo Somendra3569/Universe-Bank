@@ -98,6 +98,12 @@ public class MainActivity extends Activity {
         super.onPause();
     }
 
+    @Override
+    protected void onStop() {
+        super.onStop();
+        AppIcon.apply(this);
+    }
+
     static void refreshIfOpen() {
         MainActivity a = open.get();
         if (a != null) a.refresh();
@@ -163,6 +169,12 @@ public class MainActivity extends Activity {
                 Abundance.arrive(MainActivity.this);
                 refresh();
             });
+        }
+
+        /** Applied when the app is left. */
+        @JavascriptInterface
+        public void setIcon(String colour) {
+            AppIcon.choose(MainActivity.this, colour);
         }
 
         /** The page's theme colour, shown behind the system bars. */
