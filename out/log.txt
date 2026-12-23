@@ -1,49 +1,29 @@
-16
-Wed Dec 23 10:00:00 UTC 2026
+restarting adbd as root
 Performing Streamed Install
 Success
-Starting: Intent { cmp=com.somendraadithya.universevault/.MainActivity }
-/sdcard/u.xml: 1 file pulled, 0 skipped. 0.0 MB/s (1962 bytes in 0.050s)
-tap Open my vault ✦ False
-/sdcard/u.xml: 1 file pulled, 0 skipped. 3.5 MB/s (33857 bytes in 0.009s)
+installed launcher entry: com.somendraadithya.universevault/.IconSunset
+/sdcard/u.xml: 1 file pulled, 0 skipped. 0.3 MB/s (1962 bytes in 0.007s)
+tap Aqua False
+/sdcard/u.xml: 1 file pulled, 0 skipped. 5.9 MB/s (39359 bytes in 0.006s)
+tap Aqua True
+/sdcard/u.xml: 1 file pulled, 0 skipped. 4.1 MB/s (39359 bytes in 0.009s)
 tap Open my vault ✦ True
-/sdcard/u.xml: 1 file pulled, 0 skipped. 2.5 MB/s (5442 bytes in 0.002s)
+/sdcard/u.xml: 1 file pulled, 0 skipped. 0.3 MB/s (5442 bytes in 0.019s)
 tap Allow True
-== first Wed Dec 23 10:01:42 UTC 2026
-    NotificationRecord(0x0767b36b: pkg=com.somendraadithya.universevault user=UserHandle{0} id=1798020093 tag=null importance=4 key=0|com.somendraadit
-                android.title=String (+$865,099 · Silver allocation)
-    RTC_WAKEUP #13: Alarm{e85afca type 0 origWhen 1798023682815 whenElapsed 3765432 com.somendraadithya.universevault}
-      tag=*walarm*:com.somendraadithya.universevault/.AbundanceReceiver
-      type=RTC_WAKEUP origWhen=2026-12-23 11:01:22.815 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0
-      policyWhenElapsed: requester=+59m40s115ms app_standby=-19s880ms device_idle=-- battery_saver=-19s880ms
---
-    RTC_WAKEUP #14: Alarm{e43c9b1 type 0 origWhen 1798023682815 whenElapsed 3765432 com.somendraadithya.universevault}
-      tag=*walarm*:com.somendraadithya.universevault/.AbundanceReceiver
-      type=RTC_WAKEUP origWhen=2026-12-23 11:01:22.815 window=+44m59s994ms repeatInterval=0 count=0 flags=0x20
-      policyWhenElapsed: requester=+59m40s115ms app_standby=-19s878ms device_idle=-- battery_saver=-19s878ms
-/sdcard/u.xml: 1 file pulled, 0 skipped. 3.8 MB/s (28493 bytes in 0.007s)
+still open launcher entry: com.somendraadithya.universevault/.IconSunset
+aqua launcher entry: com.somendraadithya.universevault/.IconAqua
+    com.somendraadithya.universevault/.IconAqua
+/sdcard/u.xml: 1 file pulled, 0 skipped. 0.6 MB/s (28858 bytes in 0.048s)
 tap Vault True
-    topResumedActivity=ActivityRecord{48794810 u0 com.somendraadithya.universevault/.MainActivity t8}
-      topResumedActivity=ActivityRecord{24297806 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t6}
-process: []
-Wed Dec 23 11:06:00 UTC 2026
-== 1106 Wed Dec 23 11:06:12 UTC 2026
-    NotificationRecord(0x0767b36b: pkg=com.somendraadithya.universevault user=UserHandle{0} id=1798020093 tag=null importance=4 key=0|com.somendraadit
-                android.title=String (+$865,099 · Silver allocation)
-Wed Dec 23 12:12:00 UTC 2026
-== 1212 Wed Dec 23 12:12:12 UTC 2026
-    NotificationRecord(0x020e37df: pkg=com.somendraadithya.universevault user=UserHandle{0} id=0 tag=0|com.somendraadithya.universevault|g:Aggregate_A
-    NotificationRecord(0x03fc6c8a: pkg=com.somendraadithya.universevault user=UserHandle{0} id=1798027920 tag=null importance=4 key=0|com.somendraadit
-                android.title=String (+$2,507,823 · Gold allocation)
-    NotificationRecord(0x0767b36b: pkg=com.somendraadithya.universevault user=UserHandle{0} id=1798020093 tag=null importance=4 key=0|com.somendraadit
-                android.title=String (+$865,099 · Silver allocation)
-    RTC_WAKEUP #13: Alarm{c5602e2 type 0 origWhen 1798031520117 whenElapsed 3819206 com.somendraadithya.universevault}
-      tag=*walarm*:com.somendraadithya.universevault/.AbundanceReceiver
-      type=RTC_WAKEUP origWhen=2026-12-23 13:12:00.117 window=+10m0s0ms repeatInterval=0 count=0 flags=0x0
-      policyWhenElapsed: requester=+59m47s894ms app_standby=-12s95ms device_idle=-- battery_saver=-12s95ms
---
-    RTC_WAKEUP #14: Alarm{7e33930 type 0 origWhen 1798031520117 whenElapsed 3819206 com.somendraadithya.universevault}
-      tag=*walarm*:com.somendraadithya.universevault/.AbundanceReceiver
-      type=RTC_WAKEUP origWhen=2026-12-23 13:12:00.117 window=+44m59s991ms repeatInterval=0 count=0 flags=0x20
-      policyWhenElapsed: requester=+59m47s894ms app_standby=-12s94ms device_idle=-- battery_saver=-12s94ms
+/sdcard/u.xml: 1 file pulled, 0 skipped. 32.6 MB/s (29635 bytes in 0.001s)
+tap Rose True
+rose launcher entry: com.somendraadithya.universevault/.IconRose
+    com.somendraadithya.universevault/.IconRose
 Starting: Intent { cmp=com.somendraadithya.universevault/.MainActivity }
+/sdcard/u.xml: 1 file pulled, 0 skipped. 30.1 MB/s (28858 bytes in 0.001s)
+tap Home True
+Performing Streamed Install
+Success
+after update launcher entry: com.somendraadithya.universevault/.IconRose
+    com.somendraadithya.universevault/.IconRose
+2
