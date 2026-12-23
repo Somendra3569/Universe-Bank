@@ -10,8 +10,8 @@ android {
         applicationId "com.somendraadithya.universevault"
         minSdk 24
         targetSdk 36
-        versionCode 3      // raise by one for every upload to Google Play
-        versionName "1.2"
+        versionCode 4      // raise by one for every upload to Google Play
+        versionName "1.3"
     }
 
     // Test builds only. This key is public. The Play release bundle is built
@@ -35,6 +35,10 @@ android {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
+}
+
+dependencies {
+    implementation "com.android.billingclient:billing:9.1.0"
 }
 
 // The app itself is the index.html in the root of the repository.

@@ -156,6 +156,20 @@ final class Abundance {
         return waiting;
     }
 
+    static void setWords(Context c, String lines) {
+        prefs(c).edit().putString("words", lines).apply();
+    }
+
+    private static String line(Context c) {
+        try {
+            JSONArray words = new JSONArray(prefs(c).getString("words", "[]"));
+            if (words.length() > 0) return words.getString(new Random().nextInt(words.length()));
+        } catch (JSONException e) {
+            // fall through to the standard text
+        }
+        return "Your abundance is waiting. Tap to receive it.";
+    }
+
     static void clearShown(Context c) {
         notifier(c).cancelAll();
     }
@@ -178,10 +192,12 @@ final class Abundance {
         }
         PendingIntent open = PendingIntent.getActivity(c, 1, new Intent(c, MainActivity.class),
                 PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        String line = line(c);
         nm.notify(id, b.setSmallIcon(R.drawable.ic_stat_key)
                 .setColor(0xFFFF7A1A)
                 .setContentTitle(title)
-                .setContentText("Your abundance is waiting. Tap to receive it.")
+                .setContentText(line)
+                .setStyle(new Notification.BigTextStyle().bigText(line))
                 .setSubText("Manifestation")
                 .setContentIntent(open)
                 .setAutoCancel(true)
