@@ -1,0 +1,29 @@
+App Bundle information
+------------
+Feature modules:
+	Feature module: base
+		File: assets/icon-192.png
+		File: assets/icon-512.png
+		File: assets/index.html
+		File: assets/manifest.json
+		File: dex/classes.dex
+		File: res/drawable/ic_stat_planet.xml
+		File: res/mipmap-mdpi-v4/ic_launcher.png
+		File: res/mipmap-mdpi-v4/ic_launcher_foreground.png
+		File: res/mipmap-mdpi-v4/ic_launcher_round.png
+		File: res/mipmap-hdpi-v4/ic_launcher.png
+		File: res/mipmap-hdpi-v4/ic_launcher_foreground.png
+		File: res/mipmap-hdpi-v4/ic_launcher_round.png
+		File: res/mipmap-xhdpi-v4/ic_launcher.png
+		File: res/mipmap-xhdpi-v4/ic_launcher_foreground.png
+		File: res/mipmap-xhdpi-v4/ic_launcher_round.png
+		File: res/mipmap-xxhdpi-v4/ic_launcher.png
+		File: res/mipmap-xxhdpi-v4/ic_launcher_foreground.png
+		File: res/mipmap-xxhdpi-v4/ic_launcher_round.png
+		File: res/mipmap-xxxhdpi-v4/ic_launcher.png
+		File: res/mipmap-xxxhdpi-v4/ic_launcher_foreground.png
+		File: res/mipmap-xxxhdpi-v4/ic_launcher_round.png
+		File: res/mipmap-anydpi-v26/ic_launcher.xml
+		File: res/mipmap-anydpi-v26/ic_launcher_round.xml
+		File: root/META-INF/com/android/build/gradle/app-metadata.properties
+		File: root/META-INF/version-control-info.textproto
