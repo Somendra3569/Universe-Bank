@@ -281,7 +281,7 @@ form.inl input{flex:1;height:48px;border-radius:14px;border:1px solid var(--stro
     <div class="brand"><svg><use href="#logo"/></svg><div><b>Universe Vault</b><small>Private Abundance</small></div></div>
     <div class="hgroup">
       <button class="bell" id="bell" aria-label="Abundance notifications"><svg><use href="#i-bell"/></svg><span class="badge" id="bellBadge" hidden>0</span></button>
-      <button class="avatar" id="avatar" aria-label="Your profile">UB</button>
+      <button class="avatar" id="avatar" aria-label="Your profile">UV</button>
     </div>
   </header>
 
@@ -751,7 +751,7 @@ $('#people').querySelector('.more').addEventListener('click',()=>{setMode('debit
 
 /* ---------- user name / onboarding ---------- */
 let user=store.get('ub-user',null);
-const initials=u=>((((u.first||'')[0]||'')+((u.last||'')[0]||'')).toUpperCase())||'UB';
+const initials=u=>((((u.first||'')[0]||'')+((u.last||'')[0]||'')).toUpperCase())||'UV';
 const fullName=u=>((u.first||'')+' '+(u.last||'')).trim();
 function applyName(){if(!user)return;
   $('#greet').textContent=greetWord+', '+user.first;
