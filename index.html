@@ -1,3 +1,6 @@
-<!doctype html><meta name="viewport" content="width=device-width"><style>body{font:20px sans-serif;background:#222;color:#fff;padding:20px}button{display:block;margin:14px 0;padding:16px;font-size:20px}</style>
-<p id="s"></p><button onclick="UBNative.buyPro()">BuyIt</button><button onclick="UBNative.setWords(JSON.stringify(['Placeholder line from the page']))">SetWords</button><button onclick="UBNative.setAlerts(true)">AlertsOn</button><button onclick="UBNative.share('Shared text')">ShareIt</button>
-<script>window.ubPro=()=>{s.textContent='STATE '+UBNative.proState()+' n'+(window.n=(window.n||0)+1)};ubPro()</script>
+<!doctype html><meta name="viewport" content="width=device-width"><style>body{font:18px sans-serif;background:#222;color:#fff;padding:16px}button{display:block;margin:10px 0;padding:14px;font-size:18px}</style>
+<p id="s"></p><p id="o">OPENED nothing</p><p id="m">MUSIC none</p><button onclick="UBNative.setAlerts(true)">AlertsOn</button><button onclick="UBNative.keepAwake(true)">Awake</button><button onclick="UBNative.wroteToday()">Wrote</button><button onclick="load()">LoadMusic</button>
+<script>const show=()=>s.textContent='STATE '+UBNative.proState()+' journal '+UBNative.journal();window.ubPro=show;show();
+window.ubRefresh=()=>{const p=UBNative.opening();if(p)o.textContent='OPENED '+p;show()};
+window.ubTrack=(id,b)=>{const a=new AudioContext();a.decodeAudioData(Uint8Array.from(atob(b),c=>c.charCodeAt(0)).buffer).then(x=>{const n=a.createBufferSource();n.buffer=x;n.connect(a.destination);n.start();setTimeout(()=>m.textContent='MUSIC '+x.duration.toFixed(2)+' '+a.state+' '+(a.currentTime>0),600)},e=>m.textContent='MUSIC failed '+e)};
+const load=()=>{const x=document.createElement('script');x.src='music-test.js';x.onerror=()=>m.textContent='MUSIC noload';document.head.appendChild(x)}</script>

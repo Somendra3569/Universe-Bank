@@ -145,11 +145,16 @@
         <!-- The hourly alarm -->
         <receiver android:name=".AbundanceReceiver" android:exported="false" />
 
+        <!-- The 10 am journal reminder -->
+        <receiver android:name=".JournalReceiver" android:exported="false" />
+
         <!-- Alarms are lost on a restart or an update: set the next one again -->
         <receiver android:name=".RestartReceiver" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+                <action android:name="android.intent.action.TIME_SET" />
             </intent-filter>
         </receiver>
     </application>
