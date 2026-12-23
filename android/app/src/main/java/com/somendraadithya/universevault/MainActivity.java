@@ -26,6 +26,7 @@ public class MainActivity extends Activity {
     private static final int GROUND = 0xFF160D08;
     private WebView web;
     private FrameLayout root;
+    private Pro pro;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -35,6 +36,8 @@ public class MainActivity extends Activity {
         web = new WebView(this);
         root = new FrameLayout(this);
         root.setBackgroundColor(GROUND);
+        pro = new Pro(this, () -> runOnUiThread(
+                () -> web.evaluateJavascript("window.ubPro&&ubPro()", null)));
         root.addView(web);
         setContentView(root);
         fitBetweenBars();
@@ -90,12 +93,19 @@ public class MainActivity extends Activity {
         super.onResume();
         open = new WeakReference<>(this);
         refresh();
+        pro.check();
     }
 
     @Override
     protected void onPause() {
         open.clear();
         super.onPause();
+    }
+
+    @Override
+    protected void onDestroy() {
+        pro.close();
+        super.onDestroy();
     }
 
     @Override
@@ -169,6 +179,34 @@ public class MainActivity extends Activity {
                 Abundance.arrive(MainActivity.this);
                 refresh();
             });
+        }
+
+        @JavascriptInterface
+        public String proState() {
+            return pro.state();
+        }
+
+        @JavascriptInterface
+        public void buyPro() {
+            runOnUiThread(pro::buy);
+        }
+
+        @JavascriptInterface
+        public void restorePro() {
+            runOnUiThread(pro::check);
+        }
+
+        /** A JSON list of lines to use in the hourly alerts; empty for the standard text. */
+        @JavascriptInterface
+        public void setWords(String lines) {
+            Abundance.setWords(MainActivity.this, lines);
+        }
+
+        @JavascriptInterface
+        public void share(String text) {
+            runOnUiThread(() -> startActivity(Intent.createChooser(
+                    new Intent(Intent.ACTION_SEND).setType("text/plain")
+                            .putExtra(Intent.EXTRA_TEXT, text), null)));
         }
 
         /** Applied when the app is left. */

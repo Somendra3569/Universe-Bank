@@ -12,21 +12,19 @@ a,b,c,d=map(int,m.groups()); subprocess.run(['adb','shell','input','tap',str((a+
 PY
 drawer(){ adb shell input keyevent 3; sleep 4; adb shell input swipe 540 1900 540 500 300; sleep 5; shot $1; adb shell input keyevent 3; sleep 2; }
 open(){ adb shell monkey -p $P -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; }
+state(){ adb shell uiautomator dump /sdcard/u.xml >/dev/null; echo "$1: $(adb shell cat /sdcard/u.xml | grep -o 'STATE [^"]*' | sed 's/&quot;//g')"; }
 {
 adb root; sleep 3; adb wait-for-device
 adb shell settings put global hide_error_dialogs 1; sleep 40
-adb install /tmp/universal.apk; icon installed; drawer 0_drawer
-open; sleep 45; adb shell input tap 540 1000; sleep 3
-tap "Aqua"; sleep 3; shot 1_onboard
-tap "Open my vault ✦"; sleep 3; adb shell input text Test; sleep 6; adb shell input keyevent 66; sleep 3; adb shell input text User; sleep 5; adb shell input keyevent 66; sleep 6
-tap "Allow"; sleep 6; shot 2_home; icon "still open"
-drawer 3_drawer; icon "aqua"; all
-open; sleep 12; shot 4_reopened
-tap "Vault"; sleep 5; tap "Rose"; sleep 4; shot 5_rose
-drawer 6_drawer; icon "rose"; all
-adb shell am start -n $P/.MainActivity; sleep 5; tap "Home"; sleep 3; adb shell cmd statusbar expand-notifications; sleep 3; shot 7_shade; adb shell cmd statusbar collapse
-adb install -r /tmp/universal.apk; icon "after update"; all
-adb shell dumpsys alarm | grep -c "RTC_WAKEUP.*$P"
-adb logcat -d | grep -E "FATAL EXCEPTION|E AndroidRuntime" | head
+adb install /tmp/universal.apk; open; sleep 40; state "release start"; shot 1_release
+tap BuyIt; sleep 5; state "release after buy (must stay locked)"
+adb install -r out/app-debug.apk; open; sleep 15; state "debug start"
+tap BuyIt; sleep 3; state "debug after buy"
+adb shell am force-stop $P; open; sleep 10; state "debug after restart"
+tap SetWords; tap AlertsOn; sleep 4; tap Allow; sleep 4
+adb shell cmd statusbar expand-notifications; sleep 3; shot 2_shade; adb shell cmd statusbar collapse; sleep 2
+tap ShareIt; sleep 4; shot 3_share
+adb logcat -d | grep -E "FATAL EXCEPTION|E AndroidRuntime" | head -20
+echo done
 } > out/log.txt 2>&1
 true
