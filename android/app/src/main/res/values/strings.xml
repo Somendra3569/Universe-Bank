@@ -1,4 +1,32 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Universe Vault</string>
+    <string name="app_name">Infinity Money</string>
+    <string name="w_balance">My abundance</string>
+    <string name="w_balance_about">Your manifested balance</string>
+    <string name="w_gratitude">Today\'s gratitude</string>
+    <string name="w_gratitude_about">One thing you are thankful for</string>
+    <string name="w_words">Today\'s words</string>
+    <string name="w_words_about">Words that change through the day</string>
+    <string name="w_card">Billionaire card</string>
+    <string name="w_card_about">Your balance, with Pay and Receive (Pro)</string>
+    <string name="w_flow">Abundance flow</string>
+    <string name="w_flow_about">What is on its way to you (Pro)</string>
+    <string name="w_pay">Pay and receive</string>
+    <string name="w_pay_about">Both, one tap away (Pro)</string>
+    <string name="w_world">World wallet</string>
+    <string name="w_world_about">Your balance around the world (Pro)</string>
+    <string name="w_garden">Garden and stars</string>
+    <string name="w_garden_about">What your abundance has grown into (Pro)</string>
+    <string name="w_music">Meditation music</string>
+    <string name="w_music_about">Golden calm, one tap away (Pro)</string>
+    <string name="w_mornings">Seven mornings</string>
+    <string name="w_mornings_about">Your next guided meditation (Pro)</string>
+    <string name="w_breathe">One slow breath</string>
+    <string name="w_breathe_about">A quiet minute (Pro)</string>
+    <string name="w_vision">Vision</string>
+    <string name="w_vision_about">What you are calling in (Pro)</string>
+    <string name="w_weather">Inner weather</string>
+    <string name="w_weather_about">Words for how you feel (Pro)</string>
+    <string name="w_all">Everything</string>
+    <string name="w_all_about">Your whole day in one place (Pro)</string>
 </resources>

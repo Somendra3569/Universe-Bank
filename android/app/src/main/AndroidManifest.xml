@@ -142,6 +142,162 @@
             </intent-filter>
         </activity-alias>
 
+        <!-- Home screen widgets. Never rename these: placed widgets are found by name -->
+        <receiver
+            android:name=".Widgets$AtBalance"
+            android:exported="false"
+            android:label="@string/w_balance">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_balance" />
+        </receiver>
+        <receiver
+            android:name=".Widgets$AtGratitude"
+            android:exported="false"
+            android:label="@string/w_gratitude">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_gratitude" />
+        </receiver>
+        <receiver
+            android:name=".Widgets$AtWords"
+            android:exported="false"
+            android:label="@string/w_words">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_words" />
+        </receiver>
+        <receiver
+            android:name=".Widgets$AtCard"
+            android:exported="false"
+            android:label="@string/w_card">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_card" />
+        </receiver>
+        <receiver
+            android:name=".Widgets$AtFlow"
+            android:exported="false"
+            android:label="@string/w_flow">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_flow" />
+        </receiver>
+        <receiver
+            android:name=".Widgets$AtPay"
+            android:exported="false"
+            android:label="@string/w_pay">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_pay" />
+        </receiver>
+        <receiver
+            android:name=".Widgets$AtWorld"
+            android:exported="false"
+            android:label="@string/w_world">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_world" />
+        </receiver>
+        <receiver
+            android:name=".Widgets$AtGarden"
+            android:exported="false"
+            android:label="@string/w_garden">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_garden" />
+        </receiver>
+        <receiver
+            android:name=".Widgets$AtMusic"
+            android:exported="false"
+            android:label="@string/w_music">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_music" />
+        </receiver>
+        <receiver
+            android:name=".Widgets$AtMornings"
+            android:exported="false"
+            android:label="@string/w_mornings">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_mornings" />
+        </receiver>
+        <receiver
+            android:name=".Widgets$AtBreathe"
+            android:exported="false"
+            android:label="@string/w_breathe">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_breathe" />
+        </receiver>
+        <receiver
+            android:name=".Widgets$AtVision"
+            android:exported="false"
+            android:label="@string/w_vision">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_vision" />
+        </receiver>
+        <receiver
+            android:name=".Widgets$AtWeather"
+            android:exported="false"
+            android:label="@string/w_weather">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_weather" />
+        </receiver>
+        <receiver
+            android:name=".Widgets$AtEverything"
+            android:exported="false"
+            android:label="@string/w_all">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/w_all" />
+        </receiver>
+
         <!-- The hourly alarm -->
         <receiver android:name=".AbundanceReceiver" android:exported="false" />
 
