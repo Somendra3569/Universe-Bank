@@ -37,11 +37,11 @@ final class Abundance {
         {"INR", "Indian Rupee", "₹"}, {"AED", "UAE Dirham", "AED "},
         {"SGD", "Singapore Dollar", "S$"}, {"AUD", "Australian Dollar", "A$"},
     };
-    // form, title, holding
+    // form, title: the same as in index.html
     private static final String[][] ASSETS = {
-        {"stocks", "Stock dividend", "Stocks"}, {"shares", "Share grant", "Shares"},
-        {"equity", "Equity payout", "Equity"}, {"bonds", "Bond yield", "Bonds"},
-        {"gold", "Gold allocation", "Gold"}, {"silver", "Silver allocation", "Silver"},
+        {"stocks", "Abundance from stocks"}, {"shares", "Abundance from shares"},
+        {"equity", "Abundance from your business"}, {"bonds", "Abundance from savings"},
+        {"gold", "A golden blessing"}, {"silver", "A silver blessing"},
     };
 
     private Abundance() {}
@@ -109,19 +109,17 @@ final class Abundance {
         Random r = new Random();
         long amount = 100_000 + r.nextInt(4_900_000);
         int pick = r.nextInt(ASSETS.length + 1);
-        String form, title, sub, code, symbol;
+        String form, title, code, symbol;
         if (pick == ASSETS.length) {
             String[] w = CASH[r.nextInt(CASH.length)];
             form = "cash";
-            title = "Cash into your " + w[0] + " wallet";
-            sub = w[1];
+            title = w[1] + " manifestation";
             code = w[0];
             symbol = w[2];
         } else {
             String[] a = ASSETS[pick];
             form = a[0];
             title = a[1];
-            sub = a[2];
             code = "USD";
             symbol = "$";
         }
@@ -132,14 +130,15 @@ final class Abundance {
                 next.put(old.get(i));
             }
             next.put(new JSONObject().put("id", "p" + now + r.nextInt(1000)).put("form", form)
-                    .put("title", title).put("sub", sub).put("amt", amount)
+                    .put("title", title).put("sub", "Manifestation").put("amt", amount)
                     .put("code", code).put("ts", now).put("read", false));
             prefs(c).edit().putString("queue", next.toString()).commit();
         } catch (JSONException e) {
             return;
         }
         Locale locale = code.equals("INR") ? new Locale("en", "IN") : Locale.US;
-        show(c, "+" + symbol + NumberFormat.getIntegerInstance(locale).format(amount) + " · " + title,
+        show(c, "Your manifestation: " + symbol
+                        + NumberFormat.getIntegerInstance(locale).format(amount) + " is on its way",
                 (int) (now / 1000));
     }
 
@@ -169,7 +168,7 @@ final class Abundance {
         } catch (JSONException e) {
             // fall through to the standard text
         }
-        return "Your abundance is waiting. Tap to receive it.";
+        return "Breathe in, and tap to receive it.";
     }
 
     static void clearShown(Context c) {
@@ -186,14 +185,14 @@ final class Abundance {
         boolean night = hour >= 22 || hour < 7;
         Notification.Builder b;
         if (Build.VERSION.SDK_INT >= 26) {
-            NotificationChannel day = new NotificationChannel(DAY, "Hourly abundance",
+            NotificationChannel day = new NotificationChannel(DAY, "Hourly manifestations",
                     NotificationManager.IMPORTANCE_HIGH);
             day.setSound(coins(c), new AudioAttributes.Builder()
                     .setUsage(AudioAttributes.USAGE_NOTIFICATION)
                     .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION).build());
             nm.deleteNotificationChannel("abundance");      // up to 1.3
             nm.createNotificationChannel(day);
-            nm.createNotificationChannel(new NotificationChannel(NIGHT, "Night abundance (silent)",
+            nm.createNotificationChannel(new NotificationChannel(NIGHT, "Night manifestations (silent)",
                     NotificationManager.IMPORTANCE_LOW));
             b = new Notification.Builder(c, night ? NIGHT : DAY);
         } else {
