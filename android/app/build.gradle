@@ -3,15 +3,15 @@ plugins {
 }
 
 android {
-    namespace 'com.somendraadithya.universevault'
+    namespace 'com.somendraadithya.infinitymoney'
     compileSdk 36
 
     defaultConfig {
-        applicationId "com.somendraadithya.universevault"
+        applicationId "com.somendraadithya.infinitymoney"
         minSdk 24
         targetSdk 36
-        versionCode 5      // raise by one for every upload to Google Play
-        versionName "1.4"
+        versionCode 1      // raise by one for every upload to Google Play
+        versionName "1.0"
     }
 
     // Test builds only. This key is public. The Play release bundle is built

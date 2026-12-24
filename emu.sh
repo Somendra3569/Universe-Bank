@@ -1,4 +1,4 @@
-P=com.somendraadithya.universevault
+P=com.somendraadithya.infinitymoney
 shot(){ adb exec-out screencap -p > out/$1.png; }
 icon(){ echo "$1 launcher entry: $(adb shell cmd package resolve-activity --brief -c android.intent.category.LAUNCHER $P | tail -1)"; }
 all(){ adb shell cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER | grep $P; }
@@ -12,24 +12,32 @@ a,b,c,d=map(int,m.groups()); subprocess.run(['adb','shell','input','tap',str((a+
 PY
 drawer(){ adb shell input keyevent 3; sleep 4; adb shell input swipe 540 1900 540 500 300; sleep 5; shot $1; adb shell input keyevent 3; sleep 2; }
 open(){ adb shell monkey -p $P -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; }
-see(){ adb shell uiautomator dump /sdcard/u.xml >/dev/null; echo "$1: $(adb shell cat /sdcard/u.xml | grep -oE '(OPENED|MUSIC|STATE)[^"]*' | sed 's/&quot;//g' | tr '\n' '|')"; }
-notes(){ echo "$1: $(adb shell dumpsys notification --noredact | grep -oE 'android.title=String \([^)]*\)|channel=[a-z_]+' | sort | uniq -c | tr '\n' '|')"; }
-alarms(){ echo "$1:"; adb shell dumpsys alarm | grep -A6 -E "RTC_WAKEUP.*$P" | grep -oE "tag=[^ ]*Receiver|origWhen=[0-9: .-]+|window=[^ ]+"; }
-clock(){ adb shell "su 0 date $1 >/dev/null || date $1"; adb shell am broadcast -a android.intent.action.TIME_SET >/dev/null 2>&1; }
+see(){ adb shell uiautomator dump /sdcard/u.xml >/dev/null; echo "$1: $(adb shell cat /sdcard/u.xml | grep -oE '(OPENED|DRAWN|STATE)[^"]*' | sed 's/&quot;//g' | tr '\n' '|')"; }
+spot(){ adb shell dumpsys appwidget | grep -cE "infinitymoney.Widgets"; }
 {
 adb root; sleep 5; adb wait-for-device
-adb shell settings put global hide_error_dialogs 1; adb shell settings put global auto_time 0; sleep 40
-adb install /tmp/universal.apk; open; sleep 40; see start
-tap LoadMusic; sleep 4; see music
-tap Awake; sleep 2; echo "screen kept on: $(adb shell dumpsys window | grep -cE 'KEEP_SCREEN_ON|mHoldScreenWindow=Window')"
-tap AlertsOn; sleep 4; tap Allow; sleep 4; notes "after alerts on"; adb shell dumpsys notification --noredact | grep -oE "mSound=[^,]*coins" | head -1
-adb shell input keyevent 3; clock 122409592026.30; adb shell date; open; sleep 4; adb shell input keyevent 3; alarms "alarms before ten"
-sleep 100; adb shell date; notes "after ten"
-for i in 1 2 3 4 5 6 7 8 9 10; do adb shell dumpsys notification --noredact | grep -q "gratitude journal" && break; sleep 30; done
-adb shell date; notes "reminder"; adb shell cmd statusbar expand-notifications; sleep 3; shot 1_shade
-tap "Time for your gratitude journal"; sleep 6; see "after tapping reminder"; shot 2_opened
-alarms "alarms after"
-adb logcat -d | grep -A3 -E "FATAL EXCEPTION: main|Process: $P" | head -20
+adb shell settings put global hide_error_dialogs 1; sleep 40
+adb install -r out/app-debug.apk; open; sleep 25; see start
+tap AddCard; sleep 5; shot 1_dialog; tap "Add to home screen"; tap "Add"; sleep 6; see "after add"
+tap BuyIt; sleep 3; tap AddWeather; sleep 5; tap "Add to home screen"; tap "Add"; sleep 6
+tap AlertsOn; sleep 4; tap Allow; sleep 5; tap BlueIcon; sleep 1
+adb shell input keyevent 3; sleep 6; shot 2_home
+adb shell input swipe 900 1200 150 1200 200; sleep 4; shot 3_home
+echo "widgets known: $(spot)"; adb shell dumpsys appwidget | grep -A3 "Widgets:" | head; adb shell dumpsys appwidget | grep -E "provider=.*infinitymoney" | tail -4
+adb shell uiautomator dump /sdcard/u.xml >/dev/null; adb pull /sdcard/u.xml /tmp/u.xml >/dev/null
+python3 - <<'P'
+import re,subprocess
+x=open('/tmp/u.xml').read()
+for z in ('z2','z3'):
+    m=re.search(r'infinitymoney:id/'+z+r'"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x)
+    print(z,m and m.groups())
+    if m and z=='z2':
+        a,b,c,d=map(int,m.groups()); subprocess.run(['adb','shell','input','tap',str((a+c)//2),str((b+d)//2)])
+P
+sleep 6; see "after widget tap"; shot 4_tapped
+adb shell dumpsys notification --noredact | grep -oE 'android.(title|text|subText)=String \([^)]*\)' | sort -u | head
+adb shell cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER 2>/dev/null | grep infinity
+adb logcat -d | grep -A6 -E "FATAL EXCEPTION|Error inflating|AppWidgetHostView.*(rror|xception)" | head -30
 echo done
 } > out/log.txt 2>&1
 true
