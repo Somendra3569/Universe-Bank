@@ -1,50 +1,57 @@
 Performing Streamed Install
 Success
 start: 
-/sdcard/u.xml: 1 file pulled, 0 skipped. 4.4 MB/s (4986 bytes in 0.001s)
-tap LoadMusic True
-music: STATE {|OPENED nothing|MUSIC 1.70 running true|
-/sdcard/u.xml: 1 file pulled, 0 skipped. 4.7 MB/s (4999 bytes in 0.001s)
-tap Awake True
-screen kept on: 2
-/sdcard/u.xml: 1 file pulled, 0 skipped. 6.0 MB/s (4999 bytes in 0.001s)
+/sdcard/u.xml: 1 file pulled, 0 skipped. 4.2 MB/s (5343 bytes in 0.001s)
+tap AddCard True
+/sdcard/u.xml: 1 file pulled, 0 skipped. 8.8 MB/s (8225 bytes in 0.001s)
+tap Add to home screen True
+/sdcard/u.xml: 1 file pulled, 0 skipped. 6.4 MB/s (5342 bytes in 0.001s)
+tap Add False
+/sdcard/u.xml: 1 file pulled, 0 skipped. 7.0 MB/s (5342 bytes in 0.001s)
+tap Add False
+/sdcard/u.xml: 1 file pulled, 0 skipped. 0.1 MB/s (5342 bytes in 0.045s)
+tap Add False
+/sdcard/u.xml: 1 file pulled, 0 skipped. 6.1 MB/s (5342 bytes in 0.001s)
+tap Add False
+/sdcard/u.xml: 1 file pulled, 0 skipped. 6.1 MB/s (5342 bytes in 0.001s)
+tap Add False
+after add: STATE {|OPENED nothing|DRAWN 1|
+/sdcard/u.xml: 1 file pulled, 0 skipped. 5.6 MB/s (5342 bytes in 0.001s)
+tap BuyIt True
+/sdcard/u.xml: 1 file pulled, 0 skipped. 4.6 MB/s (5341 bytes in 0.001s)
+tap AddWeather True
+/sdcard/u.xml: 1 file pulled, 0 skipped. 7.6 MB/s (8195 bytes in 0.001s)
+tap Add to home screen True
+/sdcard/u.xml: 1 file pulled, 0 skipped. 7.6 MB/s (5341 bytes in 0.001s)
+tap Add False
+/sdcard/u.xml: 1 file pulled, 0 skipped. 6.6 MB/s (5341 bytes in 0.001s)
+tap Add False
+/sdcard/u.xml: 1 file pulled, 0 skipped. 6.5 MB/s (5341 bytes in 0.001s)
+tap Add False
+/sdcard/u.xml: 1 file pulled, 0 skipped. 6.6 MB/s (5341 bytes in 0.001s)
+tap Add False
+/sdcard/u.xml: 1 file pulled, 0 skipped. 5.7 MB/s (5341 bytes in 0.001s)
+tap Add False
+/sdcard/u.xml: 1 file pulled, 0 skipped. 7.0 MB/s (5341 bytes in 0.001s)
 tap AlertsOn True
-/sdcard/u.xml: 1 file pulled, 0 skipped. 5.6 MB/s (5442 bytes in 0.001s)
+/sdcard/u.xml: 1 file pulled, 0 skipped. 6.0 MB/s (5442 bytes in 0.001s)
 tap Allow True
-after alerts on:       1 android.title=String (+$2,797,660 · Equity payout)|      1 android.title=String (AT Translated Set 2 keyboard configured)|      1 android.title=String (Notification cooldown is now on)|      1 android.title=String (Serial console enabled)|      1 channel=abundance_coins|
-mSound= android.resource://com.somendraadithya.universevault/raw/coins
-Thu Dec 24 09:59:30 UTC 2026
-alarms before ten:
-tag=*walarm*:com.somendraadithya.universevault/.JournalReceiver
-origWhen=2026-12-24 10:00:00.329 
-window=+10m0s0ms
-tag=*walarm*:com.somendraadithya.universevault/.JournalReceiver
-origWhen=2026-12-24 10:00:00.329 
-window=+21s741ms
-tag=*walarm*:com.somendraadithya.universevault/.AbundanceReceiver
-origWhen=2026-12-24 10:59:30.039 
-window=+10m0s0ms
-tag=*walarm*:com.somendraadithya.universevault/.AbundanceReceiver
-origWhen=2026-12-24 10:59:30.039 
-window=+44m59s856ms
-Thu Dec 24 10:01:15 UTC 2026
-after ten:       1 android.title=String (AT Translated Set 2 keyboard configured)|      1 android.title=String (Notification cooldown is now on)|      1 android.title=String (Serial console enabled)|      1 android.title=String (Time for your gratitude journal)|      1 channel=journal|
-Thu Dec 24 10:01:15 UTC 2026
-reminder:       1 android.title=String (AT Translated Set 2 keyboard configured)|      1 android.title=String (Notification cooldown is now on)|      1 android.title=String (Serial console enabled)|      1 android.title=String (Time for your gratitude journal)|      1 channel=journal|
-/sdcard/u.xml: 1 file pulled, 0 skipped. 40.8 MB/s (55255 bytes in 0.001s)
-tap Time for your gratitude journal True
-after tapping reminder: STATE {|OPENED gratitude|MUSIC 1.70 running true|
-alarms after:
-tag=*walarm*:com.somendraadithya.universevault/.AbundanceReceiver
-origWhen=2026-12-24 10:59:30.039 
-window=+10m0s0ms
-tag=*walarm*:com.somendraadithya.universevault/.AbundanceReceiver
-origWhen=2026-12-24 10:59:30.039 
-window=+44m59s856ms
-tag=*walarm*:com.somendraadithya.universevault/.JournalReceiver
-origWhen=2026-12-25 10:00:00.153 
-window=+1h0m0s0ms
-tag=*walarm*:com.somendraadithya.universevault/.JournalReceiver
-origWhen=2026-12-25 10:00:00.153 
-window=+10m0s0ms
+/sdcard/u.xml: 1 file pulled, 0 skipped. 5.9 MB/s (5341 bytes in 0.001s)
+tap BlueIcon True
+widgets known: 16
+Widgets:
+  [0] id=2
+    host=HostId{user:0, app:10183, hostId:1024, pkg:com.google.android.apps.nexuslauncher}
+    provider=ProviderId{user:0, app:10216, cmp:ComponentInfo{com.somendraadithya.infinitymoney/com.somendraadithya.infinitymoney.Widgets$AtCard}}
+    provider=ProviderId{user:0, app:10216, cmp:ComponentInfo{com.somendraadithya.infinitymoney/com.somendraadithya.infinitymoney.Widgets$AtCard}}
+    provider=ProviderId{user:0, app:10216, cmp:ComponentInfo{com.somendraadithya.infinitymoney/com.somendraadithya.infinitymoney.Widgets$AtWeather}}
+/sdcard/u.xml: 1 file pulled, 0 skipped. 17.7 MB/s (16785 bytes in 0.001s)
+z2 ('540', '564', '1013', '811')
+z3 ('539', '853', '697', '1126')
+after widget tap: STATE {|OPENED receive|DRAWN 16|
+android.text=String (Keyboard layout set to English (US)
+android.text=String (Performance is impacted. To disable, check bootloader.)
+android.title=String (AT Translated Set 2 keyboard configured)
+android.title=String (Serial console enabled)
+    com.somendraadithya.infinitymoney/.IconSapphire
 done

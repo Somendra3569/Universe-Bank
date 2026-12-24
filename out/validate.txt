@@ -2,11 +2,7 @@ App Bundle information
 ------------
 Feature modules:
 	Feature module: base
-		File: assets/icon-192.png
-		File: assets/icon-512.png
 		File: assets/index.html
-		File: assets/manifest.json
-		File: assets/music-test.js
 		File: dex/classes.dex
 		File: root/DebugProbesKt.bin
 		File: root/META-INF/androidx.activity_activity.version
@@ -75,19 +71,18 @@ Feature modules:
 		File: res/drawable/ic_call_answer_video_low.xml
 		File: res/drawable/ic_call_decline.xml
 		File: res/drawable/ic_call_decline_low.xml
-		File: res/drawable/ic_stat_key.xml
-		File: res/drawable/icon_amethyst.xml
-		File: res/drawable/icon_aqua.xml
-		File: res/drawable/icon_emerald.xml
-		File: res/drawable/icon_gold.xml
-		File: res/drawable/icon_lime.xml
-		File: res/drawable/icon_pearl.xml
-		File: res/drawable/icon_rose.xml
-		File: res/drawable/icon_ruby.xml
-		File: res/drawable/icon_sapphire.xml
-		File: res/drawable/icon_sunset.xml
-		File: res/drawable/key_foreground.xml
-		File: res/drawable/key_legacy.xml
+		File: res/drawable/ic_stat_mark.xml
+		File: res/drawable/icon_amethyst.webp
+		File: res/drawable/icon_aqua.webp
+		File: res/drawable/icon_emerald.webp
+		File: res/drawable/icon_gold.webp
+		File: res/drawable/icon_lime.webp
+		File: res/drawable/icon_pearl.webp
+		File: res/drawable/icon_rose.webp
+		File: res/drawable/icon_ruby.webp
+		File: res/drawable/icon_sapphire.webp
+		File: res/drawable/icon_sunset.webp
+		File: res/drawable/mark.xml
 		File: res/drawable-v21/notification_action_background.xml
 		File: res/drawable/notification_bg.xml
 		File: res/drawable/notification_bg_low.xml
@@ -145,6 +140,30 @@ Feature modules:
 		File: res/drawable-xxhdpi-v4/common_google_signin_btn_text_light_normal_background.9.png
 		File: res/drawable-xxhdpi-v4/googleg_disabled_color_18.png
 		File: res/drawable-xxhdpi-v4/googleg_standard_color_18.png
+		File: res/drawable-xxxhdpi-v4/ground_amethyst.webp
+		File: res/drawable-xxxhdpi-v4/ground_aqua.webp
+		File: res/drawable-xxxhdpi-v4/ground_emerald.webp
+		File: res/drawable-xxxhdpi-v4/ground_gold.webp
+		File: res/drawable-xxxhdpi-v4/ground_lime.webp
+		File: res/drawable-xxxhdpi-v4/ground_pearl.webp
+		File: res/drawable-xxxhdpi-v4/ground_rose.webp
+		File: res/drawable-xxxhdpi-v4/ground_ruby.webp
+		File: res/drawable-xxxhdpi-v4/ground_sapphire.webp
+		File: res/drawable-xxxhdpi-v4/ground_sunset.webp
+		File: res/drawable-nodpi-v4/wp_all.webp
+		File: res/drawable-nodpi-v4/wp_balance.webp
+		File: res/drawable-nodpi-v4/wp_breathe.webp
+		File: res/drawable-nodpi-v4/wp_card.webp
+		File: res/drawable-nodpi-v4/wp_flow.webp
+		File: res/drawable-nodpi-v4/wp_garden.webp
+		File: res/drawable-nodpi-v4/wp_gratitude.webp
+		File: res/drawable-nodpi-v4/wp_mornings.webp
+		File: res/drawable-nodpi-v4/wp_music.webp
+		File: res/drawable-nodpi-v4/wp_pay.webp
+		File: res/drawable-nodpi-v4/wp_vision.webp
+		File: res/drawable-nodpi-v4/wp_weather.webp
+		File: res/drawable-nodpi-v4/wp_words.webp
+		File: res/drawable-nodpi-v4/wp_world.webp
 		File: res/layout/custom_dialog.xml
 		File: res/layout/ime_base_split_test_activity.xml
 		File: res/layout/ime_secondary_split_test_activity.xml
@@ -154,9 +173,28 @@ Feature modules:
 		File: res/layout-v21/notification_template_icon_group.xml
 		File: res/layout/notification_template_part_chronometer.xml
 		File: res/layout/notification_template_part_time.xml
+		File: res/layout/w_all.xml
+		File: res/layout/w_card.xml
+		File: res/layout/w_one.xml
+		File: res/layout/w_six.xml
+		File: res/layout/w_three.xml
 		File: res/raw/coins.ogg
 		File: res/raw/com_android_billingclient_heterodyne_info
 		File: res/raw/com_android_billingclient_registration_info.binarypb
 		File: res/xml/com_android_billingclient_phenotype.xml
+		File: res/xml/w_all.xml
+		File: res/xml/w_balance.xml
+		File: res/xml/w_breathe.xml
+		File: res/xml/w_card.xml
+		File: res/xml/w_flow.xml
+		File: res/xml/w_garden.xml
+		File: res/xml/w_gratitude.xml
+		File: res/xml/w_mornings.xml
+		File: res/xml/w_music.xml
+		File: res/xml/w_pay.xml
+		File: res/xml/w_vision.xml
+		File: res/xml/w_weather.xml
+		File: res/xml/w_words.xml
+		File: res/xml/w_world.xml
 		File: root/META-INF/com/android/build/gradle/app-metadata.properties
 		File: root/META-INF/version-control-info.textproto
