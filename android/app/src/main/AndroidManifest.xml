@@ -301,6 +301,12 @@
         <!-- The hourly alarm -->
         <receiver android:name=".AbundanceReceiver" android:exported="false" />
 
+        <!-- Backup for the hourly alarm -->
+        <service
+            android:name=".Heartbeat"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
         <!-- The 10 am journal reminder -->
         <receiver android:name=".JournalReceiver" android:exported="false" />
 

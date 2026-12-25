@@ -12,32 +12,27 @@ a,b,c,d=map(int,m.groups()); subprocess.run(['adb','shell','input','tap',str((a+
 PY
 drawer(){ adb shell input keyevent 3; sleep 4; adb shell input swipe 540 1900 540 500 300; sleep 5; shot $1; adb shell input keyevent 3; sleep 2; }
 open(){ adb shell monkey -p $P -c android.intent.category.LAUNCHER 1 >/dev/null 2>&1; }
-see(){ adb shell uiautomator dump /sdcard/u.xml >/dev/null; echo "$1: $(adb shell cat /sdcard/u.xml | grep -oE '(OPENED|DRAWN|STATE)[^"]*' | sed 's/&quot;//g' | tr '\n' '|')"; }
-spot(){ adb shell dumpsys appwidget | grep -cE "infinitymoney.Widgets"; }
+info(){ echo "$1 | $(adb shell date +%H:%M:%S) | hourly alarms: $(adb shell dumpsys alarm | grep -cE 'tag=.walarm.*AbundanceReceiver|tag=\*walarm\*.*AbundanceReceiver') | $(adb shell dumpsys alarm | grep -B1 -A4 'infinitymoney' | grep -oE 'origWhen=[0-9-]+ [0-9:]+' | sort -u | tr '\n' ' ')| shown: $(adb shell dumpsys notification --noredact | grep -oE 'android.title=String \([^)]*\)' | sort | uniq -c | tr '\n' ' ')| next $(adb shell run-as $P cat shared_prefs/abundance.xml | grep -o 'nextAt" value="[0-9]*' | grep -o '[0-9]*$')"; }
+ahead(){ adb shell "su 0 date @$(( $(adb shell date +%s | tr -d '\r') + $1 )) >/dev/null"; }
+run(){
+adb install -r $1; open; sleep 22; tap AlertsOn; sleep 4; tap Allow; sleep 5; info "alerts on"
+adb shell input keyevent 3; sleep 2
+ahead 1500; sleep 3; adb shell am broadcast -a android.intent.action.TIME_SET -p $P >/dev/null; sleep 3; info "25 min later, clock sync"
+adb shell am force-stop $P; sleep 2; info "app closed by the phone"
+open; sleep 12; adb shell input keyevent 3; sleep 2; info "opened again"
+ahead 3700; sleep 60; info "an hour later"
+}
 {
 adb root; sleep 5; adb wait-for-device
-adb shell settings put global hide_error_dialogs 1; sleep 40
-adb install -r out/app-debug.apk; open; sleep 25; see start
-tap AddCard; sleep 5; shot 1_dialog; tap "Add to home screen"; tap "Add"; sleep 6; see "after add"
-tap BuyIt; sleep 3; tap AddWeather; sleep 5; tap "Add to home screen"; tap "Add"; sleep 6
-tap AlertsOn; sleep 4; tap Allow; sleep 5; tap BlueIcon; sleep 1
-adb shell input keyevent 3; sleep 6; shot 2_home
-adb shell input swipe 900 1200 150 1200 200; sleep 4; shot 3_home
-echo "widgets known: $(spot)"; adb shell dumpsys appwidget | grep -A3 "Widgets:" | head; adb shell dumpsys appwidget | grep -E "provider=.*infinitymoney" | tail -4
-adb shell uiautomator dump /sdcard/u.xml >/dev/null; adb pull /sdcard/u.xml /tmp/u.xml >/dev/null
-python3 - <<'P'
-import re,subprocess
-x=open('/tmp/u.xml').read()
-for z in ('z2','z3'):
-    m=re.search(r'infinitymoney:id/'+z+r'"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"',x)
-    print(z,m and m.groups())
-    if m and z=='z2':
-        a,b,c,d=map(int,m.groups()); subprocess.run(['adb','shell','input','tap',str((a+c)//2),str((b+d)//2)])
-P
-sleep 6; see "after widget tap"; shot 4_tapped
-adb shell dumpsys notification --noredact | grep -oE 'android.(title|text|subText)=String \([^)]*\)' | sort -u | head
-adb shell cmd package query-activities --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER 2>/dev/null | grep infinity
-adb logcat -d | grep -A6 -E "FATAL EXCEPTION|Error inflating|AppWidgetHostView.*(rror|xception)" | head -30
+adb shell settings put global hide_error_dialogs 1; adb shell settings put global auto_time 0; sleep 40
+adb shell "su 0 date 122510002026.00"
+echo "=== installed version"; run out/old.apk
+adb uninstall $P; adb shell "su 0 date 122510002026.00"
+echo "=== fixed version"; run out/app-debug.apk
+adb shell cmd statusbar expand-notifications; sleep 3; shot 1_shade; adb shell cmd statusbar collapse
+echo "job: $(adb shell dumpsys jobscheduler | grep -c 'infinitymoney/.Heartbeat')"
+adb shell cmd jobscheduler run -f $P 1; sleep 3; info "job run early"
+adb logcat -d | grep -A6 -E "FATAL EXCEPTION" | head -20
 echo done
 } > out/log.txt 2>&1
 true

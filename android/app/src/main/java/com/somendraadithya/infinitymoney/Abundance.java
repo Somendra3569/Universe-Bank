@@ -11,6 +11,7 @@ import android.content.SharedPreferences;
 import android.media.AudioAttributes;
 import android.net.Uri;
 import android.os.Build;
+import android.os.PowerManager;
 
 import org.json.JSONArray;
 import org.json.JSONException;
@@ -69,9 +70,29 @@ final class Abundance {
         prefs(c).edit().putBoolean("on", on).apply();
         if (on) {
             scheduleNext(c);
+            Heartbeat.start(c);
         } else {
+            Heartbeat.stop(c);
             alarms(c).cancel(alarm(c, 0));
             alarms(c).cancel(alarm(c, 1));
+        }
+    }
+
+    /** For the health check in Settings. */
+    static String health(Context c) {
+        boolean muted = false;
+        if (Build.VERSION.SDK_INT >= 26) {
+            NotificationChannel day = notifier(c).getNotificationChannel(DAY);
+            muted = day != null && day.getImportance() == NotificationManager.IMPORTANCE_NONE;
+        }
+        PowerManager power = (PowerManager) c.getSystemService(Context.POWER_SERVICE);
+        try {
+            return new JSONObject().put("last", prefs(c).getLong("last", 0))
+                    .put("next", prefs(c).getLong("nextAt", 0)).put("muted", muted)
+                    .put("free", power.isIgnoringBatteryOptimizations(c.getPackageName()))
+                    .put("maker", Build.MANUFACTURER).toString();
+        } catch (JSONException e) {
+            return "{}";
         }
     }
 
@@ -94,6 +115,31 @@ final class Abundance {
         long at = prefs(c).getLong("nextAt", 0) + HOUR;     // keep to the same minute
         if (at < now + HOUR / 2 || at > now + HOUR) at = now + HOUR;
         prefs(c).edit().putLong("nextAt", at).commit();
+        setAlarms(c, at);
+    }
+
+    /**
+     * Puts the alarms back without moving their time. Phones drop them on a restart, and
+     * many also when the app is swiped away or put to sleep by the battery saver.
+     */
+    static synchronized void keepGoing(Context c) {
+        if (!isOn(c)) return;
+        Heartbeat.start(c);
+        long now = System.currentTimeMillis(), at = prefs(c).getLong("nextAt", 0);
+        if (at > now && at <= now + HOUR) setAlarms(c, at);
+        else if (at > now) scheduleNext(c);          // the clock was set back
+        else tick(c);                                // one was missed
+    }
+
+    /** The one place where an hour is handled, whoever wakes the app first. */
+    static synchronized void tick(Context c) {
+        if (!isOn(c) || !isDue(c)) return;
+        scheduleNext(c);
+        arrive(c);
+        MainActivity.refreshIfOpen();
+    }
+
+    private static void setAlarms(Context c, long at) {
         alarms(c).setWindow(AlarmManager.RTC_WAKEUP, at, 10 * 60 * 1000L, alarm(c, 0));
         alarms(c).setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, alarm(c, 1));
     }
@@ -140,6 +186,7 @@ final class Abundance {
         show(c, "Your manifestation: " + symbol
                         + NumberFormat.getIntegerInstance(locale).format(amount) + " is on its way",
                 (int) (now / 1000));
+        prefs(c).edit().putLong("last", now).apply();
         Widgets.refresh(c);
     }
 
