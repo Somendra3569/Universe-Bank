@@ -8,7 +8,7 @@ import android.content.Intent;
 public class RestartReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context context, Intent intent) {
-        if (Abundance.isOn(context)) Abundance.scheduleNext(context);
+        Abundance.keepGoing(context);
         Journal.schedule(context);
     }
 }

@@ -7,6 +7,7 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.Insets;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.Settings;
@@ -108,6 +109,7 @@ public class MainActivity extends Activity {
     protected void onResume() {
         super.onResume();
         open = new WeakReference<>(this);
+        Abundance.keepGoing(this);
         refresh();
         pro.check();
         Journal.schedule(this);
@@ -196,6 +198,19 @@ public class MainActivity extends Activity {
                     refresh();
                 }
             });
+        }
+
+        @JavascriptInterface
+        public String health() {
+            return Abundance.health(MainActivity.this);
+        }
+
+        /** The phone's own battery page for this app. */
+        @JavascriptInterface
+        public void openBattery() {
+            runOnUiThread(() -> startActivity(new Intent(
+                    Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                    Uri.fromParts("package", getPackageName(), null))));
         }
 
         @JavascriptInterface

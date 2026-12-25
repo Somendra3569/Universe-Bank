@@ -144,6 +144,7 @@ public class Widgets extends AppWidgetProvider {
     public void onUpdate(Context c, AppWidgetManager m, int[] ids) {
         for (int id : ids) show(c, m, kind, id);
         MainActivity.drawWidgets();
+        Abundance.keepGoing(c);
     }
 
     @Override
